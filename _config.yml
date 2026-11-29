@@ -2,7 +2,7 @@ remote_theme: hydecorp/hydejack@v9.2.1
 
 title: K. Podgorski
 description: Cybersecurity Portfolio & Security Research
-tagline: MSc Cyber Security | University of London
+tagline: MSc Cyber Security — University of London
 
 url: https://k-podgorski.github.io
 baseurl: ""
@@ -12,4 +12,12 @@ plugins:
   - jekyll-remote-theme
   - jekyll-include-cache
 
+accent_image: none
 accent_color: '#3978b5'
+theme_color: '#142438'
+
+menu:
+  - title: About Me
+    url: /
+  - title: GitHub
+    url: https://github.com/K-Podgorski
