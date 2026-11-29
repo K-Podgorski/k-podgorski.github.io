@@ -19,5 +19,19 @@ theme_color: '#142438'
 menu:
   - title: About Me
     url: /
+  - title: Education
+    url: /education/
+  - title: Certifications
+    url: /certifications/
+  - title: Research
+    url: /research/
+  - title: Projects
+    url: /projects/
+  - title: Home Lab
+    url: /homelab/
+  - title: Technical Blog
+    url: /blog/
+  - title: Contact
+    url: /contact/
   - title: GitHub
     url: https://github.com/K-Podgorski
