@@ -12,7 +12,7 @@ plugins:
   - jekyll-remote-theme
   - jekyll-include-cache
 
-accent_image: none
+accent_image: /cyber-bg.pgn
 accent_color: '#3978b5'
 theme_color: '#142438'
 
