@@ -28,11 +28,11 @@ A virtualised cybersecurity laboratory designed for practical security experimen
 
 ### Reverse Engineering Lab
 
-**Status:** In Development
+**Technologies:** Debian 13, Ghidra 12.2, GCC, x86-64 Assembly
 
-A dedicated environment for learning software analysis and reverse engineering techniques.
+**Completed Labs:**
 
-**Technologies:** Debian, Ghidra
+- [Lab 01 — Reverse Engineering, Binary Patching & SHA-256]({{ '/homelab/ghidra-lab01/' | relative_url }})
 
 ---
 
