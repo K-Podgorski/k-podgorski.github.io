@@ -1,50 +1,26 @@
 ---
 layout: page
-title: "HomeLab Training #01 — Reverse Engineering with Ghidra"
-permalink: /homelab/ghidra-lab01/
----
----
-layout: post
 title: "HomeLab Training #01 — Reverse Engineering and Binary Patching with Ghidra"
-description: "Analysing a Linux ELF binary, bypassing a hardcoded password check, and exploring file integrity monitoring with SHA-256."
-date: 2026-12-11
-categories: [HomeLab, Reverse Engineering]
-tags: [Ghidra, Linux, ELF, Assembly, SHA256, Digital Forensics, Cybersecurity]
+permalink: /homelab/ghidra-lab01/
 ---
 
 # HomeLab Training #01 — Reverse Engineering and Binary Patching with Ghidra
 
-**Environment:** Proxmox VE 9.2.27 · Debian 13 · Ghidra 12.2 · GCC 14.2 · x86-64
+**Date:** 11 December 2026  
+**Environment:** Proxmox VE 9.2.27 · Debian 13 XFCE · Ghidra 12.2 · GCC 14.2 · x86-64  
+**Focus:** Static analysis · ELF · Assembly · Binary patching · File integrity
 
-**Focus:** Reverse Engineering, Binary Analysis, Authentication Bypass, File Integrity Monitoring
+## Objective
 
-## 1. Objective
+To understand how a compiled Linux executable implements a password check, recover its control flow using Ghidra, and demonstrate how a two-byte patch changes its behaviour. The test target was a small program written specifically for this lab; no third-party software was modified.
 
-The objective of this lab was to understand how a compiled Linux executable processes authentication logic, how that logic appears at assembly level, and how a small binary modification can change application behaviour.
+## Lab architecture
 
-The exercise also explored how SHA-256 can be used to identify changes in executable files, linking reverse engineering with digital forensics and incident response.
+The home lab runs on a repurposed Intel MacBook Pro with Proxmox VE. VM 102 (Debian 13, XFCE) is dedicated to reverse engineering and is attached to the isolated `vmbr2` virtual bridge. Other VMs include Kali Linux (VM 100) and Ubuntu Server (VM 101). Ghidra and GCC were installed using offline media; a VM snapshot was taken before experimentation.
 
-All activities were performed against a deliberately vulnerable program created specifically for this lab.
+## Building a vulnerable demonstration program
 
-## 2. HomeLab Architecture
-
-The environment runs on a repurposed Intel MacBook Pro using Proxmox VE as the hypervisor.
-
-| Virtual Machine | Operating System | Purpose |
-|---|---|---|
-| VM 100 | Kali Linux | Penetration testing |
-| VM 101 | Ubuntu Server | Server and networking exercises |
-| VM 102 | Debian 13 XFCE | Reverse engineering and binary analysis |
-
-The reverse engineering VM operates on a dedicated Proxmox bridge, `vmbr2`, without direct connectivity to the home network or internet.
-
-Ghidra, Java and GCC were installed using offline installation media. A Proxmox snapshot was created before beginning the exercises.
-
-This design provides a controlled environment for analysing software without requiring external network access.
-
-## 3. Creating the Test Binary
-
-I developed a small C program that reads a password and compares it against a hardcoded value.
+The lab target uses a hardcoded password and `strcmp` to make a local authentication decision:
 
 ```c
 #include <stdio.h>
@@ -52,189 +28,74 @@ I developed a small C program that reads a password and compares it against a ha
 
 int main(void) {
     char password[64];
-
     printf("Enter password: ");
+    if (scanf("%63s", password) != 1) return 1;
 
-    if (scanf("%63s", password) != 1) {
-        return 1;
-    }
-
-    if (strcmp(password, "CyberLab2026") == 0) {
-        printf("Access granted!\n");
-    } else {
-        printf("Access denied!\n");
-    }
-
+    if (strcmp(password, "CyberLab2026") == 0)
+        puts("Access granted!");
+    else
+        puts("Access denied!");
     return 0;
 }
 ```
 
-The program was compiled using GCC:
+The ELF executable was compiled with:
 
 ```bash
 gcc -O0 -g0 -o password_checker password_checker.c
 ```
 
-The `-O0` flag disables compiler optimisations, making the resulting assembly easier to examine. The `-g0` option disables generation of debugging information.
+`-O0` disables optimisations to simplify the first assembly investigation; `-g0` omits debugging information.
 
-The resulting ELF executable was imported into Ghidra for static analysis.
+## Static analysis in Ghidra
 
-## 4. Static Analysis with Ghidra
-
-Ghidra successfully identified the executable format, architecture and functions.
-
-After automatic analysis, I located the `main()` function and examined the decompiled logic.
-
-```c
-iVar1 = strcmp(local_48, "CyberLab2026");
-
-if (iVar1 == 0) {
-    puts("Access granted!");
-}
-else {
-    puts("Access denied!");
-}
-```
-
-The analysis revealed two security weaknesses:
-
-- The expected password was embedded in plaintext within the executable.
-- Authentication was enforced through local client-side control flow that could be modified.
-
-The plaintext password was recoverable without executing the program.
-
-This demonstrated why hardcoded secrets should not be considered confidential simply because the source code is unavailable.
-
-## 5. Understanding the Assembly
-
-The key authentication logic appeared as the following x86-64 instructions:
+After importing the ELF file and running automatic analysis, the `main` function revealed the original password in the decompiled call to `strcmp`. The relevant x86-64 sequence was:
 
 ```asm
-CALL strcmp
-TEST EAX,EAX
-JNZ LAB_001011d7
+001011bd  CALL strcmp
+001011c2  TEST EAX,EAX
+001011c4  JNZ LAB_001011d7
+001011c6  LEA RAX,[s_Access_granted!]
 ```
 
-The `strcmp()` function returns zero when the strings match.
+`strcmp` returns zero for matching strings. `TEST EAX,EAX` updates the Zero Flag; `JNZ` jumps to the denial branch when the comparison is non-zero.
 
-The `TEST EAX,EAX` instruction updates the processor flags according to the comparison result.
+## Binary patching
 
-The `JNZ` instruction transfers execution to the rejection branch when the Zero Flag is not set.
-
-The relevant instruction was located at virtual address `0x001011C4`:
-
-```asm
-75 11    JNZ LAB_001011d7
-```
-
-The instruction occupied two bytes.
-
-## 6. Binary Patching — Modifying Control Flow
-
-To demonstrate an authentication bypass, I modified the conditional jump in the compiled binary.
-
-The original bytes:
+In Ghidra's Byte Viewer, I replaced the two-byte conditional branch at `0x001011c4`:
 
 ```text
-75 11
+Before: 75 11    ; JNZ
+After:  90 90    ; NOP, NOP
 ```
 
-Were replaced with:
+After redisassembly, the Listing displayed two `NOP` instructions. The comparison still runs, but no conditional jump redirects execution to the denial branch. The patched ELF was exported separately and tested with a deliberately incorrect password; it displayed `Access granted!`.
 
-```text
-90 90
-```
+This is a demonstration of *local authentication bypass* caused by trusting an executable's modifiable client-side control flow. It is not a bypass of a remote server's independent authorisation decision.
 
-The hexadecimal value `90` represents the x86 `NOP` instruction.
+## Integrity verification: SHA-256
 
-After patching, the assembly became:
-
-```asm
-CALL strcmp
-TEST EAX,EAX
-NOP
-NOP
-LEA RAX,[s_Access_granted!]
-```
-
-The password comparison still executes, but the conditional branch that previously directed execution to `Access denied!` no longer exists.
-
-As long as input is successfully read, execution continues into the success branch regardless of the comparison result.
-
-The modified executable was exported from Ghidra as a separate ELF file, preserving the original.
-
-The patched program was tested using an incorrect password and successfully displayed:
-
-```text
-Enter password: test123
-Access granted!
-```
-
-This confirmed that the modification changed the executable's actual behaviour rather than merely changing Ghidra's representation of its code.
-
-## 7. File Integrity Verification with SHA-256
-
-The next stage examined how binary modification affects file integrity.
-
-Both executables were compared using:
+I then moved to a file-integrity comparison workflow:
 
 ```bash
 sha256sum password_checker password_checker_patched
-```
-
-The expected result is two different SHA-256 digests, even though the intended code change affects only two bytes.
-
-To inspect byte-level differences:
-
-```bash
 cmp -l password_checker password_checker_patched
 ```
 
-This comparison helps establish which bytes differ between the original executable and the modified version.
+The SHA-256 command generates a digest for each executable; `cmp -l` identifies differing byte positions (and reports byte values in octal). A trustworthy baseline hash can help a defender detect subsequent modification. A hash alone does not prove that a file is safe or identify who changed it.
 
-**Note:** The exact SHA-256 digests and final byte-difference output are not included here because they have not been recorded in this report.
+**Evidence note:** The exact terminal output for the SHA-256 and `cmp` comparison has not yet been attached to this write-up. No digest values or byte-difference counts are claimed here.
 
-SHA-256 is a cryptographic hash function designed so that even a small modification to input data produces a substantially different digest.
+## Key takeaways
 
-However, the hash alone does not establish whether a file is malicious or who modified it. Reliable integrity verification requires a trusted reference hash, digital signature or appropriately secured monitoring baseline.
+- **Secrets in binaries are not secret.** Plaintext strings can be recovered through static analysis.
+- **Client-side checks are modifiable.** An attacker who controls an executable may patch its local decision logic.
+- **Assembly matters.** Understanding registers, flags and conditional branches explains the change in behaviour.
+- **Integrity monitoring needs a trusted baseline.** SHA-256 can detect changes when compared against an independently trusted reference.
+- **Isolation supports repeatable experiments.** A dedicated VM, offline tooling and snapshots reduce risk during analysis.
 
-## 8. Defensive Security Implications
+## Next steps
 
-This lab illustrates several important defensive concepts.
+Add screenshots of the original `JNZ` instruction and patched `NOP NOP` sequence; capture actual SHA-256 digests and byte-level comparison output; then expand the exercise into a File Integrity Monitoring / Incident Response scenario.
 
-**Hardcoded credentials:** Secrets embedded in an executable may be recovered through static analysis, particularly when stored as plaintext.
-
-**Client-side trust:** Locally enforced authentication can be modified by someone who controls the executable and its execution environment. Sensitive authorisation decisions should be enforced by trusted components.
-
-**File Integrity Monitoring (FIM):** Monitoring changes to executable files can help identify unauthorised modifications, including tampering with program control flow.
-
-**Incident Response:** Hash comparison and binary analysis can assist analysts in identifying potentially modified software and determining how its behaviour has changed.
-
-**Defence in Depth:** Application security should not depend on a single conditional branch, hardcoded password or isolated protective mechanism.
-
-## 9. Lessons Learned
-
-This exercise provided hands-on experience with:
-
-- Configuring an isolated Linux reverse engineering environment in Proxmox.
-- Installing development and analysis tools offline.
-- Compiling and examining an ELF executable.
-- Navigating Ghidra's Listing, Symbol Tree, Decompiler and Byte Viewer.
-- Interpreting x86-64 instructions and conditional jumps.
-- Modifying machine-code bytes to alter control flow.
-- Validating patched executable behaviour.
-- Using SHA-256 and byte-level comparison to support integrity analysis.
-
-## 10. Conclusion
-
-The most significant finding was how little modification was required to fundamentally change an application's behaviour.
-
-Replacing a two-byte conditional jump with two `NOP` instructions was sufficient to bypass the local password check in this deliberately vulnerable program.
-
-From an offensive security perspective, this demonstrates the importance of understanding executable control flow. From a defensive perspective, it highlights the risks of client-side trust, hardcoded credentials and insufficient integrity controls.
-
-**Next lab:** File Integrity Monitoring, executable tampering detection and investigation of modified Linux binaries from a SOC analyst's perspective.
-
----
-
-*CyberLab — Practical cybersecurity training covering reverse engineering, digital forensics, detection engineering and incident response.*
+*Educational exercise conducted entirely on a self-authored test program in an isolated home lab.*
