@@ -1,0 +1,9 @@
+{
+  "name": "synthetic-firmware-audit-demo.bin",
+  "size_bytes": 296,
+  "sha256": "0603f82d49221bfaf3d5854ad9647806b25ddc20f6618058387cf46dddc6db4b",
+  "matches_expected_sha256": null,
+  "file_format_hint": "unknown",
+  "entropy_bits_per_byte": 4.0033,
+  "interpretation": "Metadata only; no vulnerability or authenticity conclusion."
+}

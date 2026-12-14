@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.bin
+*.img
+*.rom
+*.hex
+*.zip
+
+!MSI-Firmware-Audit-Portfolio.zip
+evidence/*.json
+!evidence/synthetic-report.json
+.DS_Store
