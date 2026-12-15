@@ -1,0 +1,130 @@
+{
+  "date": "2026-12-15",
+  "scope": "Transcribed laboratory observations, not an independently generated or rerun report. MAG274QRF sample only, not the MD342CQP.",
+  "authenticity_verified": false,
+  "vulnerability_confirmed": false,
+  "processor_architecture_confirmed": false,
+  "archive": {
+    "name": "mag274qrf-fw-original.zip",
+    "size_bytes": 689302,
+    "sha256": "065f9adbcdc3cc1fc835206f503d0ba1d400996dfd4fe46a71005b2acba39713",
+    "entropy_bits_per_byte": 7.9974,
+    "zip_entries": 6,
+    "provenance": "Locally repackaged after download; transfer hash matched Mac and RE-Lab. Not a vendor-provided digest."
+  },
+  "firmware": {
+    "name": "MSI_MAG274QRF_V015_20220322_C385.bin",
+    "size_bytes": 2097152,
+    "sha256": "204dab8e0d19331770f766b1eeaa15ef6ae9677043c38598501bd5afdde4dba3",
+    "entropy_bits_per_byte": 5.2233,
+    "format_hint": "unknown",
+    "byte_counts": {
+      "0x00": 81492,
+      "0xFF": 789186
+    },
+    "block_size_bytes": 4096,
+    "total_blocks": 512,
+    "all_ff_blocks": 163,
+    "all_zero_blocks": 0,
+    "other_blocks": 349,
+    "entropy_window_size_bytes": 131072,
+    "entropy_windows_in_file_order": [
+      5.8732,
+      6.4784,
+      6.4623,
+      6.4995,
+      6.8242,
+      5.7415,
+      5.3626,
+      4.4824,
+      4.7365,
+      4.6931,
+      4.539,
+      3.4228,
+      3.7487,
+      3.8542,
+      4.2989,
+      4.1606
+    ]
+  },
+  "edid": {
+    "product_id": "0x3CA8",
+    "files": [
+      {
+        "name": "DP.bin",
+        "version": "1.4",
+        "size_bytes": 256,
+        "extensions_declared": 1,
+        "extensions_actual": 1,
+        "checksums_valid": [
+          true,
+          true
+        ]
+      },
+      {
+        "name": "HDMI0.bin",
+        "version": "1.3",
+        "size_bytes": 256,
+        "extensions_declared": 1,
+        "extensions_actual": 1,
+        "checksums_valid": [
+          true,
+          true
+        ]
+      },
+      {
+        "name": "HDMI1.bin",
+        "version": "1.3",
+        "size_bytes": 256,
+        "extensions_declared": 1,
+        "extensions_actual": 1,
+        "checksums_valid": [
+          true,
+          true
+        ]
+      },
+      {
+        "name": "TYPEC.bin",
+        "version": "1.4",
+        "size_bytes": 256,
+        "extensions_declared": 1,
+        "extensions_actual": 1,
+        "checksums_valid": [
+          true,
+          true
+        ]
+      }
+    ],
+    "byte_differences": [
+      {
+        "files": [
+          "DP.bin",
+          "TYPEC.bin"
+        ],
+        "count": 0
+      },
+      {
+        "files": [
+          "HDMI0.bin",
+          "HDMI1.bin"
+        ],
+        "count": 2
+      },
+      {
+        "files": [
+          "DP.bin",
+          "HDMI0.bin"
+        ],
+        "count": 118
+      }
+    ]
+  },
+  "lab": {
+    "unit_tests_passed": 6,
+    "unit_tests_failed": 0,
+    "ghidra_version": "12.2",
+    "import_type": "Raw Binary (DATA-only placeholder)",
+    "instructions": 0,
+    "functions": 0
+  }
+}
