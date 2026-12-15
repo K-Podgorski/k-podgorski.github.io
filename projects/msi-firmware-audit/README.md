@@ -51,6 +51,7 @@ A matching hash establishes consistency with a reference, not authenticity on it
 ## Documentation
 
 - [15 December research log — MAG274QRF binary, EDID, Ghidra and hardware research](docs/research-log-2026-12-15.md)
+- [Machine-readable lab observations (JSON)](evidence/mag274qrf-observations-2026-12-15.json) — transcribed measurements, including the complete entropy-window series.
 - [14 December initial assessment — MD342CQP](docs/initial-assessment.md)
 - [AI review protocol](docs/ai-review.md) — proposed workflow for reviewing sanitised metadata, not a completed AI analysis of the device.
 - [Vendor enquiry template](docs/vendor-enquiry.md)
