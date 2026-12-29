@@ -37,11 +37,13 @@ function renderSignalDetail(){
 }
 function showSignal(path,positions){
     if(!path || !positions)return;
+    document.dispatchEvent(new CustomEvent("letter-path",{detail:path}));
     lastSignal=path; lastSignalPositions=positions;
     path.forEach((letter,index)=>document.getElementById("signal-"+index).textContent=letter);
     renderSignalDetail();
 }
 function clearSignal(){
+    document.dispatchEvent(new CustomEvent("letter-path",{detail:null}));
     lastSignal=null;lastSignalPositions=null;
     stages.forEach((_,index)=>document.getElementById("signal-"+index).textContent="–");
     renderSignalDetail();

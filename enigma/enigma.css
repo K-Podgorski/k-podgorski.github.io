@@ -364,3 +364,49 @@ select:focus-visible,summary:focus-visible{outline:2px solid #72e6a2;outline-off
 .actions button{flex:auto}#mission-feedback{margin-top:16px}#museum #continue{margin-top:12px;width:100%}
 @media(max-width:760px){#mission-body{grid-template-columns:1fr;gap:14px}.modes button{font-size:14px;padding:10px}.console{padding:10px}#route{gap:5px}#route button{flex-basis:100%;padding:8px}#museum{font-size:16px}.viewbar{gap:16px}.visit-tools{gap:6px}#museum .visit-tools button{padding:9px}}
 [data-mode=clean] .signal-stage:disabled{opacity:1;cursor:default;border-color:#405060;background:#0b1017}
+
+/* Walnut case, crinkle enamel, brass and ivory */
+body{background:radial-gradient(ellipse at 50% 0,#242923,#101513 65%) fixed;color:#eee9da}
+.panel{background:#1c2220;border-color:#484c41}
+.viewbar h1{font-family:Georgia,serif;color:#edd7a4;text-shadow:0 2px 2px #000}
+#enigma-form>.panel:nth-child(2),#museum .console{
+ position:relative;border:10px solid #65402b;
+ border-image:repeating-linear-gradient(93deg,#59321c,#895331 5px,#734226 8px,#502c18 14px,#925e36 21px) 10;
+ background:radial-gradient(circle at 1px 1px,#ffffff07 1px,transparent 1.5px) 0 0/4px 4px,linear-gradient(115deg,#303432,#151918 50%,#262926);
+ box-shadow:inset 0 0 0 2px #090c0a,inset 0 0 22px #000b,0 12px 28px #0006;
+}
+#enigma-form>.panel:nth-child(2):before,#museum .console:before{
+ content:"";display:block;height:12px;background:radial-gradient(circle,#2f2a20 1px,#baab85 2px,#736747 4px,#080907 5px,transparent 6px) left center/12px 12px no-repeat,radial-gradient(circle,#2f2a20 1px,#baab85 2px,#736747 4px,#080907 5px,transparent 6px) right center/12px 12px no-repeat;margin:0 0 12px}
+.rotor-window,#museum #wheels strong{
+ background:linear-gradient(#665e4d,#eaddb8 24%,#fff6da 49%,#d7c9a6 78%,#726953);
+ color:#171813;border:4px ridge #948b71;border-radius:4px;box-shadow:0 0 0 4px #0c0e0d,0 4px 8px #000b,inset 0 2px 6px #0008;
+ font-family:Georgia,serif;font-weight:700}
+#wheels>div,.rotor{background:repeating-linear-gradient(#333631 0 2px,#131411 2px 4px,#55564e 4px 5px);padding:6px;border:1px solid #0a0d0b;border-radius:7px;box-shadow:0 3px 5px #0009}
+#museum #wheels small,.rotor-name{color:#f0dfb5;background:#131713;padding:4px;font:600 15px Georgia,serif}
+.keyboard,.lampboard,.plugboard-panel{background:linear-gradient(155deg,#222624,#101311);border-color:#494940;box-shadow:inset 0 3px 15px #000b}
+.key,.socket,#museum #wheels button{background:radial-gradient(ellipse at 40% 12%,#444641,#121310 65%);color:#f5edd4;border:3px ridge #b4ae97;box-shadow:0 4px 0 #070806,0 6px 8px #000a,inset 0 0 3px #000;font-family:Georgia,serif}
+.key:active{transform:translateY(3px);box-shadow:0 1px #000}
+.lamp:not(.active),#bulb:not(.lit){background:radial-gradient(ellipse at 45% 25%,#484941,#10110e 76%);color:#bbb39a;border:2px solid #65614f;box-shadow:0 1px 1px #9996,inset 0 0 5px #000}
+.lamp.active,#bulb.lit{background:radial-gradient(#fffbe2,#ffc658);box-shadow:0 0 22px #ffb347b0}
+#museum .tapes{padding:12px;background:linear-gradient(97deg,#d5c59f,#f3e7c6,#d9caa6);color:#423b2f;box-shadow:0 3px 6px #0006;font:15px monospace}
+#museum .tapes b{color:#2a2720}#museum #tape-out{color:#184f42}
+#museum #wheels button{margin:5px 0}
+#museum .console{padding:clamp(10px,2vw,22px)}
+#museum #mission-body{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+#museum #mission-body .pulse{grid-column:1/-1}
+.pulse{margin:10px 0 22px;min-width:0}
+#lab-track:not([hidden])~.signal-detail{display:none}
+[data-mode=clean] #lab-track{display:none}
+.transport,#years,.station{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.station{justify-content:space-between;margin:16px 0}
+.station a{padding:12px;border:1px solid #948463;border-radius:6px}
+.transport button,#museum .transport button,#museum #years button{flex:auto;padding:10px;margin:0;min-height:44px}
+.contacts{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;margin-top:18px;background:linear-gradient(#ab9360,#ab9360) center/100% 2px no-repeat}
+.contacts button,#museum .contacts button{padding:0;margin:0;min-height:44px;min-width:0;border:2px solid #605c49;border-radius:22px;background:#141816;color:#b5b4a5;font:bold 20px monospace}
+.contacts button.passed,#museum .contacts button.passed{border-color:#dfbd78;color:#e4c589}
+.contacts button[aria-pressed=true],#museum .contacts button[aria-pressed=true],#museum #years button[aria-pressed=true]{background:#ffdf93;color:#211708;box-shadow:0 0 18px #ffb94580}
+.pulse p{line-height:1.5;color:#f3dfb6;min-height:3em}
+.timeline h3{font:normal 24px Georgia,serif;color:#ffe3ab;margin-bottom:8px}
+#idle{position:fixed;z-index:10;left:50%;top:12px;transform:translateX(-50%);background:#101511;color:#ffe3ab;border:1px solid #d4b477;border-radius:10px;padding:14px;width:max-content;max-width:95%;box-shadow:0 5px 20px #0008}
+@media(max-width:800px){#museum #mission-body{grid-template-columns:minmax(0,1fr)}.contacts{grid-template-columns:repeat(5,1fr);background:none}.rotor-window{padding:7px}.rotor{min-width:0}.key,.socket{border-width:2px}#museum .apparatus{gap:16px}#wheels{gap:6px}#museum #wheels strong{padding:5px}.tapes{overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:no-preference){.roll{animation:wheel-step .18s ease-out}@keyframes wheel-step{from{transform:translateY(-5px);filter:brightness(.6)}to{transform:none;filter:none}}}

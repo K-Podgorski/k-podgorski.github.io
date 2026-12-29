@@ -180,3 +180,6 @@ const exhibitCopy={
 "Rings AAA · No cables":"Pierścienie AAA · Bez kabli","Current lamp":"Zapalona lampka"
 };
 Object.assign(locales.pl,exhibitCopy);
+Object.assign(locales.pl,{
+"Timeline":"Oś czasu","Play":"Odtwórz","Pause":"Pauza","Replay":"Powtórz","Previous stage":"Poprzedni etap","Next stage":"Następny etap","Download offline museum":"Pobierz muzeum offline","New visit in {n} s":"Nowa wizyta za {n} s","Keep going":"Kontynuuj","Automatic reset after 2 minutes of inactivity":"Automatyczny reset po 2 minutach bezczynności","Offline exhibition":"Wystawa offline"
+});

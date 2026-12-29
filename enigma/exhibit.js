@@ -11,9 +11,11 @@ const phrase=prefix=>t(Object.keys(exhibitCopy).find(k=>k.startsWith(prefix)));
 let chapter=0, offset=0, windows="AAA", finished=false;
 const done=new Set();
 const modeButtons=[...document.querySelectorAll("[data-view]")];
+function emit(type,detail){if(document.dispatchEvent)document.dispatchEvent(new CustomEvent(type,{detail}));}
 function view(mode){
+ if(document.body.dataset.kiosk!==undefined){document.body.dataset.mode="museum";return;}
  if(!modeButtons.some(b=>b.dataset.view===mode))mode="guided";
- document.body.dataset.mode=mode;
+ document.body.dataset.mode=mode;emit("view-change");
  document.querySelectorAll(".signal-stage").forEach(b=>{b.disabled=mode==="clean";});
  modeButtons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.view===mode)));
  if(mode!=="museum" && document.fullscreenElement)document.exitFullscreen().catch(()=>{});
@@ -26,7 +28,7 @@ modeButtons.forEach(b=>b.onclick=()=>view(b.dataset.view));
 function start(i){
  chapter=i;offset=0;finished=false;windows=i===1?"OXQ":chapters[i][5];render();
 }
-function reset(){done.clear();start(0);}
+function reset(){done.clear();start(0);emit("new-visit");}
 function rotate(i,d){
  if(offset||chapter!==1)return;
  const chars=[...windows];chars[i]=String.fromCharCode(65+(chars[i].charCodeAt(0)-65+d+26)%26);
@@ -47,10 +49,13 @@ chapters.forEach((item,i)=>{
  const up=make("＋",1),down=make("−",-1),letter=document.createElement("strong"),name=document.createElement("small");
  name.textContent="I".repeat(i+1);box.append(name,up,letter,down);el("wheels").append(box);cells.push({up,down,letter});
 });
+let previousFrame="";
 function render(){
  const [place,title,story,task,lesson,key,input]=chapters[chapter];
  const ready=windows===key, complete=offset===input.length;
  const progress=Enigma.encrypt({positions:windows,message:input.slice(0,offset)});
+ const frame=[chapter,windows,offset,finished].join("/");
+ if(frame!==previousFrame){previousFrame=frame;emit("museum-path",finished?null:progress.trace.at(-1)?.signal||null);}
  const set=(id,s)=>el(id).textContent=s;
  set("visit-score",t("Completed")+" "+done.size+"/3");
  tabs.forEach((b,i)=>{b.textContent=(done.has(i)?"✓  ":"")+t(chapters[i][0]);b.setAttribute("aria-pressed",String(i===chapter));});
