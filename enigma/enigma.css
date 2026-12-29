@@ -415,3 +415,12 @@ body{background:radial-gradient(ellipse at 50% 0,#242923,#101513 65%) fixed;colo
 .dispatch:hover{text-decoration:underline}
 #date-text{white-space:pre-line;max-width:76ch;line-height:1.7}
 .timeline h3{color:#ffda93;margin:24px 0 8px}
+
+:where(.panel,.viewbar,.visit-tools,.site-nav) {overflow-wrap:anywhere}
+:where(button,select,.modes,.language-label) {min-width:0;max-width:100%}
+:lang(ja) body,:lang(zh) body {line-height:1.65}
+.films summary {cursor:pointer;font:600 1.15rem system-ui;color:#f3d397}
+.films ul {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:12px;list-style:none;padding:0}
+.films a {display:block;border:1px solid #715f40;border-radius:8px;padding:16px;background:#111b24;color:#f4e3c3;text-decoration:none}
+.films a:hover,.films a:focus-visible {border-color:#efc773;text-decoration:underline}
+.films small {display:block;color:#d4b477;margin-bottom:8px}

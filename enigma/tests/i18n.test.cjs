@@ -22,3 +22,19 @@ test("switch languages; interpolate real signal values; unknown locales fall bac
   vm.runInContext('setLanguage("unknown")',c);
   assert.equal(c.document.documentElement.lang,"en");
 });
+test("locale coverage, interpolation, language menus and independent video credits",()=>{
+ const c=sandbox();
+ const messages=fs.readFileSync(path.join(root,"messages.html"),"utf8");
+ const museum=fs.readFileSync(path.join(root,"Enigma-Museum.html"),"utf8");
+ const tables=vm.runInContext('locales',c);
+ for(const code of ["de","es","fr","ja","zh-Hans"]){
+  const dict=tables[code];
+  for(const page of [html,messages,museum])assert.ok(page.includes('value="'+code+'"'));
+  for(const [,k] of (messages+museum+html.split('data-i18n="Cryptanalysis Laboratory"')[0]).matchAll(/data-i18n="([^"]+)"/g))assert.ok(dict[k],code+" "+k);
+  const slots=s=>(s.match(/\{\w+\}/g)||[]).sort();
+  for(const [k,v] of Object.entries(dict))assert.deepEqual(slots(k),slots(v),k);
+  c.code=code;vm.runInContext("setLanguage(code)",c);assert.equal(c.document.documentElement.lang,code);
+ }
+ assert.equal(new Set([...html.matchAll(/youtube\.com\/watch\?v=([\w-]{11})/g)].map(m=>m[1])).size,5);
+ assert.doesNotMatch(museum,/youtube\.com/);
+});

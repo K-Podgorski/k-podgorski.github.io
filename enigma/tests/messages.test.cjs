@@ -63,3 +63,16 @@ test("Monthly sheet, leap year, historical links and paper settings",async()=>{
  a.day.value="1941-02-01";await a.book.onclick();assert.equal(a.days.children.length,28);
  assert.equal(desk("#h1941-02-29a=ABC").error.textContent,"Invalid telegram link");
 });
+test("Easy telegram preserves multilingual text across interface languages",async()=>{
+ const a=desk(), choose=(d,value)=>d["language-select"].onchange({target:{value}});
+ choose(a,"ja");assert.equal(a.run.textContent,"暗号化する");
+ a.phrase.value="DEMO1932";a.body.value="こんにちは 你好 Łódź! Grüße, été, sí.";
+ await a.run.onclick();await a.link.onclick();
+ const b=desk("#"+a.copied.split("#")[1]);choose(b,"zh-Hans");
+ assert.equal(b.run.textContent,"解密消息");b.phrase.value=a.phrase.value;
+ await b.run.onclick();assert.equal(b.letters.textContent,a.body.value);
+ for(const code of ["de","es","fr"]) {
+  choose(b,code);assert.equal(b.letters.textContent,a.body.value);
+  assert.notEqual(b.run.textContent,"Decrypt message");
+ }
+});
