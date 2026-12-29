@@ -14,8 +14,8 @@ test("standalone exhibit, playback, languages, timer",()=>{
  const [controls,track,desc]=nodes["museum-track"].children;
  assert.match(desc.textContent,/2\/10/);controls.children[1].click();assert.ok(!timers.has(850));
  controls.children[2].click();assert.match(desc.textContent,/3\/10/);
- nodes["language-select"].onchange({target:{value:"pl"}});nodes.years.children[3].click();assert.match(nodes["date-text"].textContent,/Lorenza/);
+ nodes["language-select"].onchange({target:{value:"pl"}});nodes.years.children[6].click();assert.match(nodes["date-text"].textContent,/Lorenza/);
  now=105000;timers.get(1000)();assert.equal(nodes.idle.hidden,false);
  nodes.stay.click();now=120000;timers.get(1000)();assert.equal(nodes["tape-out"].textContent,"B · ·");
- now=225000;timers.get(1000)();assert.equal(nodes["tape-out"].textContent,"· · ·");assert.match(nodes["date-title"].textContent,/1932/);
+ now=225000;timers.get(1000)();assert.equal(nodes["tape-out"].textContent,"· · ·");assert.match(nodes["date-title"].textContent,/1929/);
 });

@@ -183,3 +183,23 @@ Object.assign(locales.pl,exhibitCopy);
 Object.assign(locales.pl,{
 "Timeline":"Oś czasu","Play":"Odtwórz","Pause":"Pauza","Replay":"Powtórz","Previous stage":"Poprzedni etap","Next stage":"Następny etap","Download offline museum":"Pobierz muzeum offline","New visit in {n} s":"Nowa wizyta za {n} s","Keep going":"Kontynuuj","Automatic reset after 2 minutes of inactivity":"Automatyczny reset po 2 minutach bezczynności","Offline exhibition":"Wystawa offline"
 });
+Object.assign(locales.pl,{
+"Secret Messages":"Tajne depesze","Polish biographies":"Sylwetki polskich kryptologów","Laboratory":"Laboratorium",
+"For historical play only. Never send sensitive information.":"Symulacja edukacyjna. Nie wysyłaj poufnych informacji.",
+"Write":"Nadaj","Receive":"Odbierz","Format":"Format","Modern · exact text":"Współczesny · pełny tekst","Classic · A–Z":"Klasyczny · A–Z",
+"Machine settings":"Ustawienia maszyny","Generate key":"Losuj klucz","Starting positions":"Pozycje początkowe",
+"Clear everything":"Wyczyść wszystko","Radiogram":"Depesza radiowa","Send the telegram":"Wyślij depeszę",
+"The link and QR carry only the format and ciphertext. Send the settings separately.":"Link i kod QR zawierają tylko format i szyfrogram. Ustawienia wyślij osobno.",
+"Copy ciphertext":"Kopiuj szyfrogram","Copy link":"Kopiuj link","Share link":"Udostępnij link","Scan to receive":"Zeskanuj, aby odebrać",
+"Open the link on a second device and enter the starting settings.":"Otwórz link na drugim urządzeniu i wpisz ustawienia początkowe.",
+"Save QR":"Zapisz kod QR","QR unavailable. Copy the link instead.":"Kod QR niedostępny. Skopiuj link.",
+"Incoming telegram":"Odbiór depeszy","New telegram":"Nowa depesza","Your message":"Twoja wiadomość",
+"Decrypt message":"Odszyfruj wiadomość","Encrypt message":"Zaszyfruj wiadomość",
+"Enter the sender’s settings, including the initial windows. Leave the plugboard blank if unused.":"Wpisz ustawienia nadawcy, w tym początkowe litery w okienkach. Jeśli nie było przewodów, zostaw łącznicę pustą.",
+"Use the random settings below or enter your own. Keep a separate note of all four fields.":"Skorzystaj z wylosowanych ustawień lub wpisz własne. Zapisz osobno wszystkie cztery pola.",
+"Modern encoding preserves spaces, accents and numbers. Up to 400 UTF-8 bytes.":"Współczesny zapis zachowuje spacje, polskie znaki i liczby. Limit wynosi 400 bajtów UTF-8.",
+"Classic mode keeps letters only, without accents or spaces. Up to 800 letters. It cannot detect a wrong key.":"Tryb klasyczny zachowuje tylko litery bez spacji i znaków diakrytycznych. Limit to 800 liter. Ten tryb nie rozpoznaje błędnego klucza.",
+"Message too long":"Wiadomość jest za długa","Enter a message":"Wpisz wiadomość","Check the format, ciphertext and settings.":"Sprawdź format, szyfrogram i ustawienia.",
+"Invalid telegram link":"Nieprawidłowy link do depeszy","Copied":"Skopiowano","Copy the selected text manually.":"Skopiuj zaznaczony tekst ręcznie.",
+"Decoded text":"Odczytany tekst","New key ready":"Nowy klucz jest gotowy","Please select the same format as the sender.":"Wybierz taki sam format jak nadawca."
+});

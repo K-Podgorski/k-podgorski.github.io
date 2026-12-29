@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Karol Podgorski">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<!-- Enigma M3 Cryptography Laboratory | Karol Podgorski | www.k-podgorski.com -->
+<title>Enigma Secret Messages</title>
+
+
+
+<link rel="stylesheet" href="./enigma.css?v=5.0.0">
+
+
+<link rel="stylesheet" href="messages.css?v=5"></head>
+
+<body>
+<main>
+<nav class="site-nav"><a href="./">← <span data-i18n="Laboratory">Laboratory</span></a><span>Karol Podgorski</span><label class="language-label"><span data-i18n="Language">Language</span><select id="language-select"><option value="en">English</option><option value="pl">Polski</option></select></label></nav>
+
+<header><b>ENIGMA M3 &nbsp; / &nbsp; RADIO</b><h1 data-i18n="Secret Messages"></h1>
+<p data-i18n="For historical play only. Never send sensitive information."></p></header>
+<div class="switch"><button id="send" data-i18n="Write"></button><button id="receive" data-i18n="Receive"></button></div>
+<section class="panel" id="desk">
+<h2 id="step"></h2>
+<label><span id="paper"></span><textarea id="body" autocomplete="off" spellcheck="false"></textarea></label>
+<label><span data-i18n="Format"></span>
+<select id="format"><option value="u" data-i18n="Modern · exact text"></option><option value="a" data-i18n="Classic · A–Z"></option></select></label>
+<p id="note"></p>
+<div class="line"><h2 data-i18n="Machine settings"></h2><button id="random" data-i18n="Generate key"></button></div>
+<p id="tip"></p>
+<div class="settings">
+<label><span data-i18n="Rotor order"></span><input id="rotors" maxlength="14" placeholder="I II III" spellcheck="false" autocomplete="off"></label>
+<label><span data-i18n="Starting positions"></span><input id="start" maxlength="3" placeholder="AAA" autocomplete="off"></label>
+<label><span data-i18n="Ring settings"></span><input id="ring" maxlength="3" placeholder="AAA" autocomplete="off"></label>
+<label><span data-i18n="Plugboard"></span><input id="pairs" maxlength="40" placeholder="AM BT CZ" autocomplete="off" spellcheck="false"></label>
+</div>
+<div class="line"><button id="run"></button><button id="clear" data-i18n="Clear everything"></button></div>
+<p id="error" role="alert"></p></section>
+<section id="result-box" hidden>
+<article tabindex="-1" id="slip"><div class="line"><b data-i18n="Radiogram"></b><strong>M3</strong></div><small id="type"></small><div id="letters" dir="auto"></div></article>
+<div id="outgoing" class="panel">
+<h2 data-i18n="Send the telegram"></h2>
+<p data-i18n="The link and QR carry only the format and ciphertext. Send the settings separately."></p>
+<div class="line"><button id="copy" data-i18n="Copy ciphertext"></button><button id="link" data-i18n="Copy link"></button><button id="share" data-i18n="Share link"></button></div>
+<div id="code"><canvas id="qr" role="img" aria-label="QR"></canvas><div><h3 data-i18n="Scan to receive"></h3><p data-i18n="Open the link on a second device and enter the starting settings."></p>
+<a id="save" download="Enigma-M3.png" data-i18n="Save QR"></a></div></div>
+<p id="qr-error" hidden data-i18n="QR unavailable. Copy the link instead."></p>
+</div>
+</section>
+<div id="status" role="status"></div><textarea readonly hidden id="manual" aria-label="Copy / Kopiuj"></textarea>
+<footer><a href="./?mode=museum" data-i18n="Museum"></a> · Karol Podgorski</footer>
+</main>
+<script src="./i18n.js?v=5.0.0"></script><script src="./core.js?v=5.0.0"></script>
+<script src="./qr.js?v=5"></script><script src="./messages.js?v=5"></script>
+</body></html>

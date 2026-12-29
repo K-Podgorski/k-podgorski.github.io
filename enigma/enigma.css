@@ -410,3 +410,8 @@ body{background:radial-gradient(ellipse at 50% 0,#242923,#101513 65%) fixed;colo
 #idle{position:fixed;z-index:10;left:50%;top:12px;transform:translateX(-50%);background:#101511;color:#ffe3ab;border:1px solid #d4b477;border-radius:10px;padding:14px;width:max-content;max-width:95%;box-shadow:0 5px 20px #0008}
 @media(max-width:800px){#museum #mission-body{grid-template-columns:minmax(0,1fr)}.contacts{grid-template-columns:repeat(5,1fr);background:none}.rotor-window{padding:7px}.rotor{min-width:0}.key,.socket{border-width:2px}#museum .apparatus{gap:16px}#wheels{gap:6px}#museum #wheels strong{padding:5px}.tapes{overflow-wrap:anywhere}}
 @media(prefers-reduced-motion:no-preference){.roll{animation:wheel-step .18s ease-out}@keyframes wheel-step{from{transform:translateY(-5px);filter:brightness(.6)}to{transform:none;filter:none}}}
+.dispatch{padding:12px 16px;font:600 15px system-ui;color:#ffda93;text-decoration:none}
+.dispatch::before{content:"✉  "}
+.dispatch:hover{text-decoration:underline}
+#date-text{white-space:pre-line;max-width:76ch;line-height:1.7}
+.timeline h3{color:#ffda93;margin:24px 0 8px}
