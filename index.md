@@ -31,6 +31,6 @@ University of London | 2026 – Present
 ## Current Projects
 
 - Cybersecurity Home Lab – Proxmox
-- Enigma Machine in Python – In Progress
+- [Enigma M3 Cryptography Laboratory]({{ '/enigma/' | relative_url }}) – Interactive demo
 - Reverse Engineering Lab
 - SOC & Threat Detection Labs

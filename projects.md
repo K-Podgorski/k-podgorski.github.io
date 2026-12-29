@@ -20,13 +20,15 @@ While waiting for MSI’s response, I’ve prepared a Python tool that checks fi
 
 ---
 
-### Enigma Machine in Python
+### Enigma M3 — Cryptography Laboratory
 
-**Status:** In Progress
+**Status:** Interactive browser edition available · Python backend maintained separately
 
-An educational project exploring historical cryptography through a Python implementation of the Enigma cipher machine.
+An educational implementation of the historical Enigma M3, featuring configurable rotors, plugboard, signal tracing, crib analysis and parallel key recovery. All demo calculations run in the browser. The private Python laboratory separately includes automated tests, container hardening, vulnerability scanning and signed image verification.
 
-**Technologies:** Python, Cryptography
+**Technologies:** Python, JavaScript, Web Workers, Cryptography, Docker, GitHub Actions, Trivy, Cosign
+
+[Launch the interactive Enigma M3 Laboratory]({{ '/enigma/' | relative_url }})
 
 ---
 

@@ -1,0 +1,310 @@
+/* Enigma M3 Cryptography Laboratory | Karol Podgorski | www.k-podgorski.com */
+
+* { box-sizing: border-box; }
+
+body {
+    background: #0b1119;
+    color: #dce5e7;
+    font-family: monospace;
+    margin: 0;
+    padding: 40px 20px;
+}
+
+main {
+    max-width: 900px;
+    margin: auto;
+}
+
+h1 {
+    color: #d4b477;
+    font-size: 36px;
+    letter-spacing: 6px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #82929f;
+    margin-bottom: 35px;
+}
+
+.panel {
+    background: #151e29;
+    border: 1px solid #344354;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+}
+
+h2 {
+    color: #d4b477;
+    margin-top: 0;
+}
+
+.settings {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 18px;
+}
+
+label {
+    display: block;
+    color: #9fadb8;
+}
+
+input, textarea {
+    background: #090f16;
+    color: #72e6a2;
+    border: 1px solid #405060;
+    border-radius: 6px;
+    padding: 12px;
+    width: 100%;
+    margin-top: 8px;
+    font: inherit;
+}
+
+textarea {
+    min-height: 95px;
+    resize: vertical;
+}
+
+button {
+    background: #d4b477;
+    color: #111923;
+    border: 0;
+    padding: 15px 24px;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    margin: 18px 0;
+}
+
+button:hover { background: #edd09a; }
+
+#status { color: #72e6a2; }
+
+#result {
+    font-size: 20px;
+    letter-spacing: 3px;
+}
+
+.rotor-bank {
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+    padding: 15px;
+}
+
+.rotor {
+    text-align: center;
+    width: 90px;
+}
+
+.rotor-window {
+    background: linear-gradient(
+        #28323b,
+        #090f16,
+        #28323b
+    );
+    border: 2px solid #a69162;
+    border-radius: 8px;
+    padding: 18px;
+    color: #d4b477;
+    font-size: 48px;
+    font-weight: bold;
+    box-shadow: inset 0 0 20px #000;
+}
+
+.rotor-name {
+    color: #9fadb8;
+    margin-top: 12px;
+}
+
+.lampboard {
+    background: #0b1017;
+    padding: 25px 10px;
+    border: 2px solid #344354;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.lamp-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 10px 0;
+}
+
+.lamp {
+    display: grid;
+    place-items: center;
+    width: clamp(24px, 7vw, 50px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 2px solid #53606b;
+    background: #19222c;
+    color: #74818c;
+    font-size: 18px;
+    font-weight: bold;
+    transition: all 0.1s;
+}
+
+.lamp.active {
+    background: #ffe18a;
+    color: #201600;
+    border-color: #ffde75;
+    box-shadow: 0 0 25px #ffc947;
+}
+
+
+.keyboard {
+    background: #101720;
+    padding: 20px 8px;
+    border: 1px solid #405060;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.key-row {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 10px 0;
+}
+
+.key {
+    background: #26323c;
+    color: #d4b477;
+    border: 2px solid #65717a;
+    border-radius: 50%;
+    width: clamp(24px, 7vw, 50px);
+    aspect-ratio: 1;
+    font-size: 19px;
+    padding: 0;
+    margin: 0;
+    box-shadow: 0 4px 0 #080c11;
+}
+
+.key:hover {
+    background: #405060;
+}
+
+.key:active {
+    transform: translateY(3px);
+    box-shadow: none;
+}
+
+.plugboard-panel {
+    position: relative;
+    background: #0b1017;
+    padding: 24px;
+    border: 1px solid #405060;
+    border-radius: 12px;
+}
+
+.sockets {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    justify-items: center;
+    gap: 18px;
+    z-index: 1;
+}
+
+.socket {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    margin: 0;
+    border: 3px solid #667076;
+    border-radius: 50%;
+    background: #1a242e;
+    color: #d4b477;
+}
+
+.socket.selected {
+    border-color: #ffffff;
+    box-shadow: 0 0 12px #ffffff;
+}
+
+#plugboard-wires {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.signal-flow {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.signal-stage {
+    background: #0b1017;
+    border: 1px solid #405060;
+    border-radius: 8px;
+    text-align: center;
+    padding: 14px 8px;
+}
+
+.signal-label {
+    font-size: 11px;
+    color: #9fadb8;
+}
+
+.signal-letter {
+    font-size: 30px;
+    font-weight: bold;
+    color: #72e6a2;
+    margin-top: 8px;
+}
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+}
+
+.metric {
+    background: #0b1017;
+    border: 1px solid #344354;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.metric-label {
+    color: #82929f;
+    font-size: 12px;
+}
+
+.metric-value {
+    color: #72e6a2;
+    font-size: 26px;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+.benchmark-chart {
+    width: 100%;
+    margin-top: 16px;
+    border-radius: 10px;
+}
+
+
+#crib-results {
+    color: #72e6a2;
+    white-space: pre-wrap;
+}
+
+.site-nav {display:flex;justify-content:space-between;gap:1rem;align-items:center;color:#82929f;font-size:13px;flex-wrap:wrap}
+.site-nav a {color:#d4b477;text-decoration:none}
+.local-notice {color:#a9b6c2;line-height:1.6;font-size:14px}
+button:disabled {opacity:.55;cursor:not-allowed}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible {outline:2px solid #72e6a2;outline-offset:3px}
+.rotor-assembly {margin-bottom:1.5rem}
+#crib-results {overflow-wrap:anywhere;max-height:28rem;overflow:auto}
+@media(max-width:560px){body{padding:20px 10px}.panel{padding:14px}.rotor-bank{gap:10px;padding:8px}.rotor-window{font-size:34px;padding:9px}.sockets{gap:8px}.socket{width:32px;height:32px}.plugboard-panel{padding:10px}.lamp-row,.key-row{gap:4px}.key,.lamp{width:clamp(21px,6.5vw,36px);font-size:14px}.signal-flow{grid-template-columns:repeat(auto-fit,minmax(80px,1fr))}h1{font-size:28px;letter-spacing:3px}}

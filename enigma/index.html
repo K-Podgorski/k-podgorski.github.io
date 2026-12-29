@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Karol Podgorski">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<!-- Enigma M3 Cryptography Laboratory | Karol Podgorski | www.k-podgorski.com -->
+<title>Enigma M3 Laboratory</title>
+
+
+
+<link rel="stylesheet" href="./enigma.css">
+
+
+</head>
+
+<body>
+<main>
+<nav class="site-nav"><a href="/projects/">← Portfolio / Projects</a><span>Karol Podgorski</span></nav>
+
+<h1>ENIGMA M3</h1>
+<p class="subtitle">Historical Cryptography Laboratory</p>
+<p class="local-notice">Browser edition · All messages and searches are processed on your device. Historical cipher for education, not modern secure communication.</p>
+
+<form id="enigma-form">
+
+<section class="panel">
+<h2>Machine Configuration</h2>
+
+<div class="settings">
+    <label>Rotor order
+        <input id="order" value="I II III">
+    </label>
+
+    <label>Rotor positions
+        <input id="positions" value="AAA" maxlength="3">
+    </label>
+
+    <label>Ring settings
+        <input id="rings" value="AAA" maxlength="3">
+    </label>
+
+    <label>Plugboard
+        <input id="plugboard" placeholder="AM BT CZ">
+    </label>
+</div>
+</section>
+
+<section class="panel">
+
+<section class="rotor-assembly">
+    <h2>Rotor Assembly</h2>
+
+    <div class="rotor-bank">
+
+        <div class="rotor">
+            <div class="rotor-window" id="rotor1">A</div>
+            <div class="rotor-name" id="name1">I</div>
+        </div>
+
+        <div class="rotor">
+            <div class="rotor-window" id="rotor2">A</div>
+            <div class="rotor-name" id="name2">II</div>
+        </div>
+
+        <div class="rotor">
+            <div class="rotor-window" id="rotor3">A</div>
+            <div class="rotor-name" id="name3">III</div>
+        </div>
+
+    </div>
+</section>
+
+<h2>Lampboard</h2>
+
+<div class="lampboard" id="lampboard"></div>
+
+<h2>Plugboard</h2>
+
+<div class="plugboard-panel">
+    <canvas id="plugboard-wires"></canvas>
+    <div class="sockets" id="sockets"></div>
+</div>
+
+<p id="plugboard-note">
+    Select two letters to connect them.
+</p>
+
+<h2>Keyboard</h2>
+
+<div class="keyboard" id="keyboard"></div>
+
+<h2>Signal Path</h2>
+<div class="signal-flow" id="signal-flow"></div>
+
+<h2>Message Processing</h2>
+
+<label>Input message
+    <textarea id="message" maxlength="10000" spellcheck="false" autocomplete="off"></textarea>
+</label>
+
+<button type="submit">ENCRYPT / DECRYPT</button>
+
+<label>Result
+    <textarea id="result" readonly></textarea>
+</label>
+
+<p id="status" role="status"></p>
+</section>
+
+</form>
+
+
+<section class="panel">
+    <h2>Cryptanalysis Laboratory</h2>
+
+    <label>Ciphertext
+        <textarea id="attack-ciphertext" maxlength="10000" spellcheck="false" autocomplete="off"></textarea>
+    </label>
+
+    <label>Known or suspected plaintext (Crib)
+        <input id="crib" placeholder="WEATHER" maxlength="10000">
+    </label>
+
+    <button type="button" id="analyze-crib">
+        ANALYZE CRIB
+    </button>
+
+    <button type="button" id="recover-key">
+    RECOVER KEY
+    </button>
+    <label>Known crib position (zero-based)
+    <input id="crib-offset" type="number" value="0" min="0" max="99">
+</label>
+
+<button type="button" id="export-report" disabled>
+    EXPORT JSON REPORT
+</button>
+
+<button type="button" id="parallel-recovery">
+    PARALLEL KEY RECOVERY
+</button>
+
+    <pre id="crib-results" role="status" aria-live="polite"></pre>
+</section>
+
+<section class="panel">
+    <h2>Performance Dashboard</h2>
+
+    <div class="metrics-grid">
+
+        <div class="metric">
+            <div class="metric-label">KEYS TESTED</div>
+            <div class="metric-value" id="metric-keys">—</div>
+        </div>
+
+        <div class="metric">
+            <div class="metric-label">EXECUTION TIME</div>
+            <div class="metric-value" id="metric-time">—</div>
+        </div>
+
+        <div class="metric">
+            <div class="metric-label">KEYS / SECOND</div>
+            <div class="metric-value" id="metric-speed">—</div>
+        </div>
+
+        <div class="metric">
+            <div class="metric-label">CPU WORKERS</div>
+            <div class="metric-value" id="metric-workers">—</div>
+        </div>
+
+    </div>
+
+    <p class="local-notice">Live results from this browser. Performance depends on your device. Recovery assumes ring settings AAA and no plugboard.</p>
+</section>
+
+</main>
+
+<script src="./core.js"></script>
+<script src="./local-api.js"></script>
+<script src="./machine.js"></script>
+
+<script src="./keyboard.js"></script>
+
+<script src="./plugboard.js"></script>
+
+<script src="./signal.js"></script>
+
+<script src="./cryptanalysis.js"></script>
+
+<script src="./dashboard.js"></script>
+
+
+</body>
+</html>
