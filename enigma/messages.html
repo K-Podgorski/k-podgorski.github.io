@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="./enigma.css?v=5.0.0">
 
 
-<link rel="stylesheet" href="messages.css?v=5"></head>
+<link rel="stylesheet" href="messages.css?v=6"></head>
 
 <body>
 <main>
@@ -22,13 +22,28 @@
 
 <header><b>ENIGMA M3 &nbsp; / &nbsp; RADIO</b><h1 data-i18n="Secret Messages"></h1>
 <p data-i18n="For historical play only. Never send sensitive information."></p></header>
+<div id="modes"><button id="easy" data-i18n="Easy" aria-pressed="true"></button><button id="history" data-i18n="Historical"></button><button id="expert" data-i18n="Expert"></button></div>
 <div class="switch"><button id="send" data-i18n="Write"></button><button id="receive" data-i18n="Receive"></button></div>
 <section class="panel" id="desk">
 <h2 id="step"></h2>
-<label><span id="paper"></span><textarea id="body" autocomplete="off" spellcheck="false"></textarea></label>
-<label><span data-i18n="Format"></span>
+<button id="inspect" hidden></button>
+<label id="editor"><span id="paper"></span><textarea id="body" autocomplete="off" spellcheck="false"></textarea></label>
+<div id="simple">
+<label><span data-i18n="Shared passphrase"></span><input id="phrase" type="password" autocomplete="off" maxlength="128" spellcheck="false" autocapitalize="off"></label>
+<label class="check"><input type="checkbox" id="show"><span data-i18n="Show passphrase"></span></label>
+<p id="hint"></p></div>
+<div id="archive" hidden>
+<h2 data-i18n="Daily key"></h2>
+<p data-i18n="A museum simulation. Both operators use the same book code and date. The code recreates the monthly sheet on either device."></p>
+<div class="ledger"><label><span data-i18n="Book code"></span><input id="seed" autocomplete="off" maxlength="64" spellcheck="false" autocapitalize="characters"></label>
+<label><span data-i18n="Service date"></span><input type="date" id="day" min="0001-01-01" max="9999-12-31"></label></div>
+<div class="line"><button id="newbook" data-i18n="New code"></button><button id="book" data-i18n="Open key book"></button></div>
+<p id="sheet-error" role="alert"></p>
+</div>
+<div id="format-box" hidden><label><span data-i18n="Format"></span>
 <select id="format"><option value="u" data-i18n="Modern · exact text"></option><option value="a" data-i18n="Classic · A–Z"></option></select></label>
-<p id="note"></p>
+<p id="note"></p></div>
+<div id="advanced" hidden>
 <div class="line"><h2 data-i18n="Machine settings"></h2><button id="random" data-i18n="Generate key"></button></div>
 <p id="tip"></p>
 <div class="settings">
@@ -37,22 +52,34 @@
 <label><span data-i18n="Ring settings"></span><input id="ring" maxlength="3" placeholder="AAA" autocomplete="off"></label>
 <label><span data-i18n="Plugboard"></span><input id="pairs" maxlength="40" placeholder="AM BT CZ" autocomplete="off" spellcheck="false"></label>
 </div>
+</div>
+<div class="options">
+<label class="check"><input type="checkbox" id="sound"><span data-i18n="Mechanical sound"></span></label>
+<label class="check" id="motion"><input type="checkbox" id="animate"><span data-i18n="Reveal letter by letter"></span></label>
+</div>
 <div class="line"><button id="run"></button><button id="clear" data-i18n="Clear everything"></button></div>
 <p id="error" role="alert"></p></section>
 <section id="result-box" hidden>
 <article tabindex="-1" id="slip"><div class="line"><b data-i18n="Radiogram"></b><strong>M3</strong></div><small id="type"></small><div id="letters" dir="auto"></div></article>
+<div id="answer" class="line" hidden><button id="skip" data-i18n="Show all"></button><button id="plain" data-i18n="Copy decoded text"></button><button id="reply" data-i18n="Quick reply"></button></div>
+<details id="reveal"><summary data-i18n="Reveal machine"></summary><dl id="config"></dl></details>
 <div id="outgoing" class="panel">
 <h2 data-i18n="Send the telegram"></h2>
-<p data-i18n="The link and QR carry only the format and ciphertext. Send the settings separately."></p>
+<p id="sharing"></p>
 <div class="line"><button id="copy" data-i18n="Copy ciphertext"></button><button id="link" data-i18n="Copy link"></button><button id="share" data-i18n="Share link"></button></div>
-<div id="code"><canvas id="qr" role="img" aria-label="QR"></canvas><div><h3 data-i18n="Scan to receive"></h3><p data-i18n="Open the link on a second device and enter the starting settings."></p>
+<div id="code"><canvas id="qr" role="img" aria-label="QR"></canvas><div><h3 data-i18n="Scan to receive"></h3><p data-i18n="Scan with a phone to open the receiver."></p>
 <a id="save" download="Enigma-M3.png" data-i18n="Save QR"></a></div></div>
 <p id="qr-error" hidden data-i18n="QR unavailable. Copy the link instead."></p>
 </div>
 </section>
 <div id="status" role="status"></div><textarea readonly hidden id="manual" aria-label="Copy / Kopiuj"></textarea>
 <footer><a href="./?mode=museum" data-i18n="Museum"></a> · Karol Podgorski</footer>
-</main>
+<section class="sheet" id="sheet" hidden>
+<div class="line"><h2 id="month" tabindex="-1"></h2><button id="print" data-i18n="Print / Save PDF"></button><button id="close" data-i18n="Close"></button></div>
+<p data-i18n="Training sheet · Reflector B. For a paper copy, use Expert mode and enter the four settings from the correct day."></p>
+<div class="scroll"><table><thead><tr><th data-i18n="Day"></th><th data-i18n="Rotor order"></th><th data-i18n="Starting positions"></th><th data-i18n="Ring settings"></th><th data-i18n="Plugboard"></th></tr></thead><tbody id="days"></tbody></table></div>
+<small>ENIGMA M3 · Karol Podgorski · www.k-podgorski.com</small>
+</section></main>
 <script src="./i18n.js?v=5.0.0"></script><script src="./core.js?v=5.0.0"></script>
-<script src="./qr.js?v=5"></script><script src="./messages.js?v=5"></script>
+<script src="./qr.js?v=5"></script><script src="./radio.js?v=6"></script><script src="./messages.js?v=6"></script>
 </body></html>

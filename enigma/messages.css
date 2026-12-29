@@ -29,3 +29,42 @@ input{text-transform:uppercase;margin-bottom:6px}
 a{color:#efcf92}footer{margin-top:24px}
 [hidden]{display:none!important}
 @media(max-width:560px){body{padding:16px 10px}.panel{padding:16px}.settings{grid-template-columns:1fr 1fr}.settings label:first-child{grid-column:1/-1}.line button{flex:1}#slip{padding:18px}.site-nav{flex-wrap:wrap}}
+#modes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:20px}
+#modes button{padding:10px 4px}
+#modes [aria-pressed=true]{background:#93d4c6;color:#102128}
+#phrase{text-transform:none}
+.check,.options{display:flex;align-items:center;gap:9px}
+.options{flex-wrap:wrap;gap:8px 24px;margin-top:14px}
+.check input{margin:0;width:18px;height:18px;accent-color:#93d4c6}
+.check{min-height:32px;cursor:pointer}
+#hint,#note,#tip,#archive p{font-size:14px}
+#inspect{margin-bottom:16px;color:#a3e3d6;font:15px monospace}
+#answer{margin:14px 0}
+#reveal{margin:14px 0;padding:14px 18px;border:1px solid #405060;border-radius:8px}
+#reveal summary{cursor:pointer;color:#efcf92}
+#config{display:grid;grid-template-columns:auto 1fr;gap:8px 18px}
+dd{margin:0;color:#99e9c6;font:17px monospace;overflow-wrap:anywhere}
+.ledger{display:grid;grid-template-columns:3fr 2fr;gap:14px}
+.ledger input{min-width:0}
+#archive{margin:14px 0}#sheet-error{color:#ffae99}
+.sheet{background:#f1e6ce;color:#262319;padding:22px;margin:22px auto;font:14px/1.45 monospace;border-top:6px double #826a4f}
+.sheet h2,.sheet p{color:inherit}.sheet small{display:block;margin-top:12px}
+.scroll{overflow:auto}.sheet table{border-collapse:collapse;min-width:650px;width:100%}
+.sheet td,.sheet th{border:1px solid #877c68;padding:5px;text-align:center}
+.sheet td:last-child{white-space:nowrap}
+.sheet tr[aria-current=date]{background:#efd48f;font-weight:bold}
+#letters.playing::after{content:"▍";color:#994527}
+#result-box,#month{scroll-margin-top:24px}
+@media(max-width:520px){#modes button{font-size:14px}.ledger,#config{grid-template-columns:1fr}.sheet{padding:10px}#answer button{flex:1;padding:12px}}
+@media print{
+ @page{size:A4 portrait;margin:12mm}
+ body{padding:0;background:white;color:black}
+ main>:not(#sheet),#sheet button{display:none!important}
+ main{max-width:none}
+ #sheet{padding:0;margin:0;background:white;color:black;font-size:10pt}
+ #sheet h2{font-size:15pt}
+ #sheet .scroll{overflow:visible}
+ #sheet table{min-width:0;font-size:9pt}
+ #sheet th,#sheet td{padding:2.3pt}
+ #sheet tr{break-inside:avoid}
+}
