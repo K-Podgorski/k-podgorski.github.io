@@ -41,12 +41,15 @@ document.getElementById("enigma-form")
 .addEventListener("submit", async event => {
 
     event.preventDefault();
+    if (document.querySelector("button[type='submit']").disabled) return;
 
     const status = document.getElementById("status");
     const result = document.getElementById("result");
 
-    status.textContent = "Processing...";
+    localizedStatus(status, "Processing...");
     result.value = "";
+    clearSignal();
+    lightLamp("");
 
     try {
         const response = await enigmaRequest("/api/encrypt", {
@@ -69,6 +72,8 @@ document.getElementById("enigma-form")
 
 const button = document.querySelector("button[type='submit']");
 button.disabled = true;
+const rotorOrder = value("order").trim().toUpperCase().split(/\s+/);
+rotorOrder.forEach((name,index)=>document.getElementById("name"+(index+1)).textContent=name);
 
 try {
     if (data.trace && data.trace.length === data.result.length) {
@@ -82,14 +87,14 @@ try {
             result.value += step.output;
 
             lightLamp(step.output);
-            showSignal(step.signal);
+            showSignal(step.signal, step.positions);
 
             await new Promise(resolve => setTimeout(resolve, 150));
         }
     } else {
         result.value = data.result;
 	lightLamp(data.result.slice(-1));
-        if (data.trace.length) showSignal(data.trace[data.trace.length - 1].signal);
+        if (data.trace.length) showSignal(data.trace[data.trace.length - 1].signal, data.trace[data.trace.length - 1].positions);
     }
 } finally {
     button.disabled = false;
@@ -104,9 +109,9 @@ data.rotor_positions.forEach((letter, index) => {
         .textContent = order[index];
 });
 
-        status.textContent = "Message processed successfully.";
+        localizedStatus(status, "Message processed successfully.");
 
     } catch (error) {
-        status.textContent = error.message;
+        localizedStatus(status, error.message);
     }
 });

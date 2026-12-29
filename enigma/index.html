@@ -18,40 +18,38 @@
 
 <body>
 <main>
-<nav class="site-nav"><a href="/projects/">← Portfolio / Projects</a><span>Karol Podgorski</span></nav>
+<nav class="site-nav"><a href="/projects/">← <span data-i18n="Portfolio / Projects">Portfolio / Projects</span></a><span>Karol Podgorski</span><label class="language-label"><span data-i18n="Language">Language</span><select id="language-select"><option value="en">English</option><option value="pl">Polski</option></select></label></nav>
 
 <h1>ENIGMA M3</h1>
-<p class="subtitle">Historical Cryptography Laboratory</p>
-<p class="local-notice">Browser edition · All messages and searches are processed on your device. Historical cipher for education, not modern secure communication.</p>
+<p class="subtitle" data-i18n="Historical Cryptography Laboratory">Historical Cryptography Laboratory</p>
+<p class="local-notice" data-i18n="Browser edition · All messages and searches are processed on your device. Historical cipher for education, not modern secure communication.">Browser edition · All messages and searches are processed on your device. Historical cipher for education, not modern secure communication.</p>
 
+<section class="panel guide" id="beginner-guide"><h2 data-i18n="Start here — no cryptography knowledge needed">Start here — no cryptography knowledge needed</h2><h3 data-i18n="What is Enigma?">What is Enigma?</h3><p data-i18n="Enigma was an electromechanical cipher machine. Each key press changes the electrical path through rotating wheels, so the same letter can produce different results. This simulator uses three rotors from I–V and reflector B.">Enigma was an electromechanical cipher machine. Each key press changes the electrical path through rotating wheels, so the same letter can produce different results. This simulator uses three rotors from I–V and reflector B.</p><h3 data-i18n="Try it in three steps">Try it in three steps</h3><ol><li data-i18n="Load the example below. It sets rotors I II III, positions AAA, rings AAA, and no plugboard connections.">Load the example below. It sets rotors I II III, positions AAA, rings AAA, and no plugboard connections.</li><li data-i18n="Press Encrypt / Decrypt. AAAAA becomes BDZGO. Watch the right rotor move, the signal path change and the lamps light up.">Press Encrypt / Decrypt. AAAAA becomes BDZGO. Watch the right rotor move, the signal path change and the lamps light up.</li><li data-i18n="To decrypt, put BDZGO in the input field and press the same button without changing the starting settings. You recover AAAAA.">To decrypt, put BDZGO in the input field and press the same button without changing the starting settings. You recover AAAAA.</li></ol><button type="button" class="guide-button" id="load-example" data-i18n="Load example">Load example</button></section>
 <form id="enigma-form">
 
 <section class="panel">
-<h2>Machine Configuration</h2>
+<h2 data-i18n="Machine Configuration">Machine Configuration</h2>
 
 <div class="settings">
-    <label>Rotor order
-        <input id="order" value="I II III">
-    </label>
+    <div><label><span data-i18n="Rotor order">Rotor order</span>
+        <input id="order" value="I II III" aria-describedby="order-help"></label><small id="order-help" class="field-help" data-i18n="Choose three different wheels; each contains different internal wiring.">Choose three different wheels; each contains different internal wiring.</small></div>
 
-    <label>Rotor positions
-        <input id="positions" value="AAA" maxlength="3">
-    </label>
+    <div><label><span data-i18n="Rotor positions">Rotor positions</span>
+        <input id="positions" value="AAA" maxlength="3" aria-describedby="positions-help"></label><small id="positions-help" class="field-help" data-i18n="Starting letters visible in the windows before the first key press.">Starting letters visible in the windows before the first key press.</small></div>
 
-    <label>Ring settings
-        <input id="rings" value="AAA" maxlength="3">
-    </label>
+    <div><label><span data-i18n="Ring settings">Ring settings</span>
+        <input id="rings" value="AAA" maxlength="3" aria-describedby="rings-help"></label><small id="rings-help" class="field-help" data-i18n="Adjust the internal wiring relative to the alphabet ring. This is different from the starting position.">Adjust the internal wiring relative to the alphabet ring. This is different from the starting position.</small></div>
 
-    <label>Plugboard
-        <input id="plugboard" placeholder="AM BT CZ">
-    </label>
+    <div><label><span data-i18n="Plugboard">Plugboard</span>
+        <input id="plugboard" placeholder="AM BT CZ" aria-describedby="plugboard-help"></label><small id="plugboard-help" class="field-help" data-i18n="Swap pairs of letters before and after the rotors; click two sockets to connect them, or either connected socket to remove a pair.">Swap pairs of letters before and after the rotors; click two sockets to connect them, or either connected socket to remove a pair.</small></div>
 </div>
 </section>
 
 <section class="panel">
 
 <section class="rotor-assembly">
-    <h2>Rotor Assembly</h2>
+    <h2 data-i18n="Rotor Assembly">Rotor Assembly</h2>
+<p class="section-help" data-i18n="With each letter, the right rotor steps first; the other rotors advance at specific positions. The windows show the current state, while the fields above retain the starting settings.">With each letter, the right rotor steps first; the other rotors advance at specific positions. The windows show the current state, while the fields above retain the starting settings.</p>
 
     <div class="rotor-bank">
 
@@ -73,14 +71,15 @@
     </div>
 </section>
 
-<h2>Lampboard</h2>
+<h2 data-i18n="Lampboard">Lampboard</h2>
+<p class="section-help" data-i18n="The illuminated lamp is the output letter for the latest processed key.">The illuminated lamp is the output letter for the latest processed key.</p>
 
 <div class="lampboard" id="lampboard"></div>
 
-<h2>Plugboard</h2>
+<h2 data-i18n="Plugboard">Plugboard</h2>
 
 <div class="plugboard-panel">
-    <canvas id="plugboard-wires"></canvas>
+    <canvas id="plugboard-wires" aria-hidden="true"></canvas>
     <div class="sockets" id="sockets"></div>
 </div>
 
@@ -88,22 +87,25 @@
     Select two letters to connect them.
 </p>
 
-<h2>Keyboard</h2>
+<h2 data-i18n="Keyboard">Keyboard</h2>
+<p class="section-help" data-i18n="Click letters on the keyboard or enter a whole message below.">Click letters on the keyboard or enter a whole message below.</p>
 
 <div class="keyboard" id="keyboard"></div>
 
-<h2>Signal Path</h2>
-<div class="signal-flow" id="signal-flow"></div>
+<h2 data-i18n="Signal Path">Signal Path</h2>
+<p class="section-help" data-i18n="Follow the actual electrical path of the last processed letter. Select any stage for an explanation.">Follow the actual electrical path of the last processed letter. Select any stage for an explanation.</p><p id="live-letter" class="live-letter"></p>
+<div class="signal-flow" id="signal-flow"></div><div class="signal-detail" id="signal-detail"></div>
 
-<h2>Message Processing</h2>
+<h2 data-i18n="Message Processing">Message Processing</h2>
+<p class="section-help" data-i18n="Only A–Z is encoded; spaces, punctuation and Polish diacritics are removed. The same initial settings decode the ciphertext. Long messages show the final signal rather than animating every letter.">Only A–Z is encoded; spaces, punctuation and Polish diacritics are removed. The same initial settings decode the ciphertext. Long messages show the final signal rather than animating every letter.</p>
 
-<label>Input message
+<label><span data-i18n="Input message">Input message</span>
     <textarea id="message" maxlength="10000" spellcheck="false" autocomplete="off"></textarea>
 </label>
 
-<button type="submit">ENCRYPT / DECRYPT</button>
+<button type="submit" data-i18n="ENCRYPT / DECRYPT">ENCRYPT / DECRYPT</button>
 
-<label>Result
+<label><span data-i18n="Result">Result</span>
     <textarea id="result" readonly></textarea>
 </label>
 
@@ -114,32 +116,33 @@
 
 
 <section class="panel">
-    <h2>Cryptanalysis Laboratory</h2>
+    <h2 data-i18n="Cryptanalysis Laboratory">Cryptanalysis Laboratory</h2>
+<details class="guide-details" open><summary data-i18n="How do you break a cipher?">How do you break a cipher?</summary><p data-i18n="Cryptanalysis looks for the secret settings using clues. A crib is a guessed part of the original message. Enigma never encrypts a letter as itself, so some crib positions can be ruled out immediately.">Cryptanalysis looks for the secret settings using clues. A crib is a guessed part of the original message. Enigma never encrypts a letter as itself, so some crib positions can be ruled out immediately.</p><p data-i18n="Analyze crib tests possible alignments. Recover key tries 26³ starting positions with the selected rotor order, looking for the crib anywhere in the decoded message. Parallel recovery tries all 60 rotor orders and 26³ positions (1,054,560 configurations) at the given crib offset.">Analyze crib tests possible alignments. Recover key tries 26³ starting positions with the selected rotor order, looking for the crib anywhere in the decoded message. Parallel recovery tries all 60 rotor orders and 26³ positions (1,054,560 configurations) at the given crib offset.</p><p data-i18n="Try BDZGO with crib AAAAA and offset 0. Parallel recovery should find I II III / AAA. Several matches may be possible with other inputs. This is a simplified modern search, not a simulation of the historical Bombe.">Try BDZGO with crib AAAAA and offset 0. Parallel recovery should find I II III / AAA. Several matches may be possible with other inputs. This is a simplified modern search, not a simulation of the historical Bombe.</p><p data-i18n="Recovery supports up to 100 ciphertext letters, a crib of at least 4 letters, rings AAA and no plugboard. Up to 20 matching examples are displayed.">Recovery supports up to 100 ciphertext letters, a crib of at least 4 letters, rings AAA and no plugboard. Up to 20 matching examples are displayed.</p><button type="button" class="guide-button" id="load-recovery-example" data-i18n="Load recovery example">Load recovery example</button></details>
 
-    <label>Ciphertext
+    <label><span data-i18n="Ciphertext">Ciphertext</span>
         <textarea id="attack-ciphertext" maxlength="10000" spellcheck="false" autocomplete="off"></textarea>
     </label>
 
-    <label>Known or suspected plaintext (Crib)
+    <label><span data-i18n="Known or suspected plaintext (Crib)">Known or suspected plaintext (Crib)</span>
         <input id="crib" placeholder="WEATHER" maxlength="10000">
     </label>
 
-    <button type="button" id="analyze-crib">
+    <button type="button" id="analyze-crib" data-i18n="ANALYZE CRIB">
         ANALYZE CRIB
     </button>
 
-    <button type="button" id="recover-key">
+    <button type="button" id="recover-key" data-i18n="RECOVER KEY">
     RECOVER KEY
     </button>
-    <label>Known crib position (zero-based)
+    <label><span data-i18n="Known crib position (zero-based)">Known crib position (zero-based)</span>
     <input id="crib-offset" type="number" value="0" min="0" max="99">
 </label>
 
-<button type="button" id="export-report" disabled>
+<button type="button" id="export-report" disabled data-i18n="EXPORT JSON REPORT">
     EXPORT JSON REPORT
 </button>
 
-<button type="button" id="parallel-recovery">
+<button type="button" id="parallel-recovery" data-i18n="PARALLEL KEY RECOVERY">
     PARALLEL KEY RECOVERY
 </button>
 
@@ -147,37 +150,39 @@
 </section>
 
 <section class="panel">
-    <h2>Performance Dashboard</h2>
+    <h2 data-i18n="Performance Dashboard">Performance Dashboard</h2>
 
     <div class="metrics-grid">
 
         <div class="metric">
-            <div class="metric-label">KEYS TESTED</div>
+            <div class="metric-label" data-i18n="KEYS TESTED">KEYS TESTED</div>
             <div class="metric-value" id="metric-keys">—</div>
         </div>
 
         <div class="metric">
-            <div class="metric-label">EXECUTION TIME</div>
+            <div class="metric-label" data-i18n="EXECUTION TIME">EXECUTION TIME</div>
             <div class="metric-value" id="metric-time">—</div>
         </div>
 
         <div class="metric">
-            <div class="metric-label">KEYS / SECOND</div>
+            <div class="metric-label" data-i18n="KEYS / SECOND">KEYS / SECOND</div>
             <div class="metric-value" id="metric-speed">—</div>
         </div>
 
         <div class="metric">
-            <div class="metric-label">CPU WORKERS</div>
+            <div class="metric-label" data-i18n="CPU WORKERS">CPU WORKERS</div>
             <div class="metric-value" id="metric-workers">—</div>
         </div>
 
     </div>
 
-    <p class="local-notice">Live results from this browser. Performance depends on your device. Recovery assumes ring settings AAA and no plugboard.</p>
+    <p class="local-notice" data-i18n="Live results from this browser. Performance depends on your device. Recovery assumes ring settings AAA and no plugboard.">Live results from this browser. Performance depends on your device. Recovery assumes ring settings AAA and no plugboard.</p>
 </section>
 
+<section class="panel guide"><h2 data-i18n="Historical context">Historical context</h2><p data-i18n="Polish mathematicians Marian Rejewski, Jerzy Różycki and Henryk Zygalski achieved a breakthrough against Enigma before the war. In 1939 Poland shared its discoveries with British and French allies; the work continued at Bletchley Park. This independent educational project is not affiliated with either museum.">Polish mathematicians Marian Rejewski, Jerzy Różycki and Henryk Zygalski achieved a breakthrough against Enigma before the war. In 1939 Poland shared its discoveries with British and French allies; the work continued at Bletchley Park. This independent educational project is not affiliated with either museum.</p><p data-i18n="Learn more:">Learn more:</p><ul><li><a href="https://csenigma.pl/centrum-szyfrow/idea-centrum/">Centrum Szyfrów Enigma</a></li><li><a href="https://bletchleypark.org.uk/">Bletchley Park</a></li></ul></section>
 </main>
 
+<script src="./i18n.js"></script>
 <script src="./core.js"></script>
 <script src="./local-api.js"></script>
 <script src="./machine.js"></script>
@@ -191,6 +196,7 @@
 <script src="./cryptanalysis.js"></script>
 
 <script src="./dashboard.js"></script>
+<script src="./guide.js"></script>
 
 
 </body>

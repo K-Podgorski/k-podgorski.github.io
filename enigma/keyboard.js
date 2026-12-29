@@ -62,9 +62,9 @@ async function pressKey(letter) {
 
         lightLamp(data.result.slice(-1));
 
-	if (data.trace.length === data.result.length) {
+	if (data.trace.length) {
 	    const lastStep = data.trace[data.trace.length - 1];
-	    if (lastStep) showSignal(lastStep.signal);
+	    if (lastStep) showSignal(lastStep.signal, lastStep.positions);
 	}
 
         data.rotor_positions.forEach((letter, index) => {
@@ -75,10 +75,10 @@ async function pressKey(letter) {
                 .textContent = order.trim().toUpperCase().split(/\s+/)[index];
         });
 
-        status.textContent = "Key processed.";
+        localizedStatus(status, "Key processed.");
 
     } catch (error) {
-        status.textContent = error.message;
+        localizedStatus(status, error.message);
     } finally {
         keyboardBusy = false;
         submit.disabled = false;

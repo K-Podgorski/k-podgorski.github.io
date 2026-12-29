@@ -1,0 +1,24 @@
+/* Enigma M3 | Karol Podgorski | www.k-podgorski.com */
+const test=require("node:test"),assert=require("node:assert/strict"),fs=require("node:fs"),vm=require("node:vm"),path=require("node:path");
+const root=path.join(__dirname,"..");
+const src=fs.readFileSync(path.join(root,"i18n.js"),"utf8");
+const html=fs.readFileSync(path.join(root,"index.html"),"utf8");
+function sandbox(){
+  const document={documentElement:{lang:"en"},getElementById:()=>({value:""}),querySelectorAll:()=>[]};
+  const ctx=vm.createContext({document,localStorage:{setItem(){}},JSON});
+  vm.runInContext(src,ctx);return ctx;
+}
+test("all visible HTML translation keys have Polish text",()=>{
+  const ctx=sandbox(); const keys=Array.from(html.matchAll(/data-i18n="([^"]+)"/g),m=>m[1]);
+  assert.ok(keys.length>40);for(const k of keys){ctx.key=k;assert.ok(vm.runInContext('Object.hasOwn(locales.pl,key)',ctx),k);}
+});
+test("switch languages; interpolate real signal values; unknown locales fall back",()=>{
+  const c=sandbox();
+  assert.equal(vm.runInContext('t("Rotor order")',c),"Rotor order");
+  vm.runInContext('setLanguage("pl")',c);
+  assert.equal(c.document.documentElement.lang,"pl");
+  assert.equal(vm.runInContext('t("Letter {input} → {output} · Rotor windows: {positions}",{input:"A",output:"B",positions:"A A B"})',c),"Litera A → B · Okienka wirników: A A B");
+  assert.equal(vm.runInContext('t("Choose three different rotors I–V")',c),"Wybierz trzy różne wirniki I–V");
+  vm.runInContext('setLanguage("unknown")',c);
+  assert.equal(c.document.documentElement.lang,"en");
+});

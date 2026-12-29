@@ -76,7 +76,7 @@ function connect(letter) {
         drawWires();
 
     } catch (error) {
-        note.textContent = error.message;
+        localizedStatus(note, error.message);
     }
 }
 
@@ -124,10 +124,11 @@ function drawWires() {
             ctx.stroke();
         });
 
-        note.textContent = pairs.length + "/10 connections";
+        if (selected) localizedStatus(note, "Selected {letter}; choose another letter.", {letter:selected});
+        else localizedStatus(note, "{count}/10 connections", {count:pairs.length});
 
     } catch (error) {
-        note.textContent = error.message;
+        localizedStatus(note, error.message);
     }
 }
 

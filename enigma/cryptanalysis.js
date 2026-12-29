@@ -1,3 +1,5 @@
+let reportRenderer = null;
+onLanguageChange(()=>{if(reportRenderer) reportRenderer();});
 /* Enigma M3 Cryptography Laboratory | Karol Podgorski | www.k-podgorski.com */
 document.getElementById("analyze-crib")
 .addEventListener("click", async () => {
@@ -22,17 +24,18 @@ document.getElementById("analyze-crib")
             throw new Error(data.error);
         }
 
-        output.textContent = [
-            "=== CRIB ANALYSIS ===",
-            "Positions tested: " + data.total,
-            "Candidates: " + data.candidates.length,
-            "Rejected: " + data.rejected,
-            "Search reduction: " + data.reduction + "%",
-            "Possible positions: " + data.candidates.join(", ")
-        ].join("\n");
+        delete output.dataset.dynamicKey;
+        reportRenderer = () => { output.textContent = [
+            t("=== CRIB ANALYSIS ==="),
+            t("Positions tested: ") + data.total,
+            t("Candidates: ") + data.candidates.length,
+            t("Rejected: ") + data.rejected,
+            t("Search reduction: ") + data.reduction + "%",
+            t("Possible positions: ") + data.candidates.join(", ")
+        ].join("\n"); }; reportRenderer();
 
     } catch (error) {
-        output.textContent = error.message;
+        reportRenderer = () => localizedStatus(output, error.message); reportRenderer();
     }
 });
 
@@ -43,7 +46,7 @@ document.getElementById("recover-key")
     const output = document.getElementById("crib-results");
 
     button.disabled = true;
-    output.textContent = "Searching 17,576 keys...";
+    reportRenderer = () => localizedStatus(output, "Searching 17,576 keys..."); reportRenderer();
 
     try {
         const response = await enigmaRequest("/api/recover", {
@@ -65,21 +68,22 @@ document.getElementById("recover-key")
         }
         updateMetrics(data);
 
-        output.textContent = [
-            "=== KEY RECOVERY ===",
-            "Keys tested: " + data.attempts,
-            "Time: " + data.time + " seconds",
-            "Keys/s: " + data.keys_per_second,
-            "Matches: " + data.total_matches,
+        delete output.dataset.dynamicKey;
+        reportRenderer = () => { output.textContent = [
+            t("=== KEY RECOVERY ==="),
+            t("Keys tested: ") + data.attempts,
+            t("Time: ") + data.time + t(" seconds"),
+            t("Keys/s: ") + data.keys_per_second,
+            t("Matches: ") + data.total_matches,
             "",
             ...data.matches.map(match =>
-                "KEY: " + match.key +
-                "\nMESSAGE: " + match.message
+                t("KEY: ") + match.key +
+                ("\n" + t("MESSAGE: ")) + match.message
             )
-        ].join("\n");
+        ].join("\n"); }; reportRenderer();
 
     } catch (error) {
-        output.textContent = error.message;
+        reportRenderer = () => localizedStatus(output, error.message); reportRenderer();
     } finally {
         button.disabled = false;
     }
@@ -92,7 +96,7 @@ document.getElementById("parallel-recovery")
     const output = document.getElementById("crib-results");
 
     button.disabled = true;
-    output.textContent = "Searching 1,054,560 configurations...";
+    reportRenderer = () => localizedStatus(output, "Searching 1,054,560 configurations..."); reportRenderer();
 
 const settings = {
     ciphertext: document.getElementById(
@@ -118,23 +122,24 @@ const settings = {
         }
 	updateMetrics(data);
 	saveRecoveryReport(data, settings);
-        output.textContent = [
-            "=== PARALLEL KEY RECOVERY ===",
-            "Workers: " + data.workers,
-            "Keys tested: " + data.attempts,
-            "Time: " + data.time + " seconds",
-            "Keys/s: " + data.keys_per_second,
-            "Matches: " + data.total_matches,
+        delete output.dataset.dynamicKey;
+        reportRenderer = () => { output.textContent = [
+            t("=== PARALLEL KEY RECOVERY ==="),
+            t("Workers: ") + data.workers,
+            t("Keys tested: ") + data.attempts,
+            t("Time: ") + data.time + t(" seconds"),
+            t("Keys/s: ") + data.keys_per_second,
+            t("Matches: ") + data.total_matches,
             "",
             ...data.matches.map(match =>
-                "ROTORS: " + match.rotors +
-                "\nKEY: " + match.key +
-                "\nMESSAGE: " + match.message
+                t("ROTORS: ") + match.rotors +
+                ("\n" + t("KEY: ")) + match.key +
+                ("\n" + t("MESSAGE: ")) + match.message
             )
-        ].join("\n");
+        ].join("\n"); }; reportRenderer();
 
     } catch (error) {
-        output.textContent = error.message;
+        reportRenderer = () => localizedStatus(output, error.message); reportRenderer();
     } finally {
         button.disabled = false;
     }

@@ -1,13 +1,17 @@
 /* Enigma M3 Cryptography Laboratory | Karol Podgorski | www.k-podgorski.com */
+let lastMetrics = null;
+onLanguageChange(()=>{if(lastMetrics) updateMetrics(lastMetrics);});
 function updateMetrics(data) {
+    lastMetrics=data;
+    const locale=language==="pl"?"pl-PL":"en-GB";
     document.getElementById("metric-keys").textContent =
-        data.attempts.toLocaleString("en-GB");
+        data.attempts.toLocaleString(locale);
 
     document.getElementById("metric-time").textContent =
-        data.time.toFixed(3) + " s";
+        data.time.toLocaleString(locale,{minimumFractionDigits:3,maximumFractionDigits:3}) + " s";
 
     document.getElementById("metric-speed").textContent =
-        data.keys_per_second.toLocaleString("en-GB");
+        data.keys_per_second.toLocaleString(locale);
 
     document.getElementById("metric-workers").textContent =
         data.workers || 1;
