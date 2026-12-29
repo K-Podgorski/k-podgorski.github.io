@@ -327,3 +327,40 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible 
 .signal-detail{background:#0e1721;border-left:3px solid #d4b477;padding:14px 16px;color:#dce5e7;line-height:1.65;margin:-10px 0 26px}
 .live-letter{color:#72e6a2;font-size:14px;font-weight:bold}
 select:focus-visible,summary:focus-visible{outline:2px solid #72e6a2;outline-offset:3px}
+
+/* Exhibition and compact lab */
+#museum,[data-mode=museum] #lab,[data-mode=clean] :is(.guide,.subtitle,.local-notice,.section-help,.field-help,.guide-details,.live-letter,.signal-detail),
+[data-mode=clean] #status:is([data-dynamic-key="Message processed successfully."],[data-dynamic-key="Key processed."]),
+[data-mode=clean] #plugboard-note[data-dynamic-key="{count}/10 connections"]{display:none}
+[data-mode=museum] #museum{display:block}
+#museum [hidden]{display:none}
+.viewbar,.visit-tools,.actions,.apparatus,.modes,#route,#wheels{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.viewbar,.visit-tools,.apparatus{justify-content:space-between}
+.viewbar{margin:22px 0}.viewbar h1{margin:0}
+.modes{padding:4px;border:1px solid #405060;border-radius:10px;gap:2px}
+.modes button,#museum button{margin:0;padding:12px 16px;font:600 15px system-ui;min-height:44px}
+.modes button,#museum button:not(#advance,#continue){background:#1b2936;color:#c2d0dd}
+.modes button[aria-pressed=true],#museum #route button[aria-pressed=true],#museum button:hover:not(:disabled){background:#d4b477;color:#101822}
+[data-mode=museum] main{max-width:1100px}
+#museum{font:17px/1.55 system-ui;color:#d5dfe6}
+#museum small,#museum summary{color:#a9bac7}
+#museum summary{cursor:pointer}#museum a{color:#edd09a}
+#visit-score{margin-right:auto;color:#72e6a2}
+#route{margin:18px 0;align-items:stretch}#route button{flex:1 1 180px}
+#mission-body{display:grid;grid-template-columns:1fr 1.1fr;gap:30px;padding:clamp(16px,3vw,36px)}
+#mission-name{font:normal clamp(29px,3vw,44px)/1.15 Georgia,serif}
+#mission-task{border-left:3px solid #d4b477;padding-left:15px;color:#ffe3ab}
+.console{min-width:0;text-align:center;background:#0b1119;border-radius:12px;padding:18px}
+.apparatus{justify-content:space-evenly;margin-bottom:10px}
+#wheels{flex-wrap:nowrap}
+#wheels strong,#wheels small{display:block}
+#wheels strong{font:700 34px monospace;color:#ffe3ab;padding:9px;border:1px solid #a69162;border-radius:6px;margin:5px 0;background:#1d2831}
+#museum #wheels button{padding:5px;width:46px;font-size:20px}
+#bulb{display:grid;place-items:center;font:bold 32px monospace;border-radius:50%;width:66px;height:66px;margin:6px auto;border:2px solid #526372}
+#bulb.lit{color:#261d09;background:#ffdf84;box-shadow:0 0 28px #ffc94766}
+.tapes{margin:18px 0;display:grid;grid-template-columns:auto 1fr;gap:8px;text-align:left;align-items:center}
+.tapes b{font:bold clamp(18px,3vw,26px) monospace;text-align:right;color:#f3e4c8}
+#tape-out,#mission-feedback{color:#72e6a2}
+.actions button{flex:auto}#mission-feedback{margin-top:16px}#museum #continue{margin-top:12px;width:100%}
+@media(max-width:760px){#mission-body{grid-template-columns:1fr;gap:14px}.modes button{font-size:14px;padding:10px}.console{padding:10px}#route{gap:5px}#route button{flex-basis:100%;padding:8px}#museum{font-size:16px}.viewbar{gap:16px}.visit-tools{gap:6px}#museum .visit-tools button{padding:9px}}
+[data-mode=clean] .signal-stage:disabled{opacity:1;cursor:default;border-color:#405060;background:#0b1017}

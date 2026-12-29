@@ -154,3 +154,29 @@ function localizedStatus(element, key, values={}) {
 onLanguageChange(()=>document.querySelectorAll("[data-dynamic-key]").forEach(el=>{
     el.textContent=t(el.dataset.dynamicKey,JSON.parse(el.dataset.dynamicValues));
 }));
+
+const exhibitCopy={
+"Guided":"Z instrukcją","Museum":"Muzeum","Clean":"Tryb czysty","View":"Widok",
+"Full screen":"Pełny ekran","Exit full screen":"Zamknij pełny ekran","New visit":"Nowa wizyta",
+"Full screen unavailable here.":"Pełny ekran jest tutaj niedostępny.",
+"Historical missions":"Misje historyczne","Completed":"Ukończono",
+"Modern exercises inspired by history. The messages are fictional.":"Współczesne ćwiczenia inspirowane historią. Wiadomości są fikcyjne.",
+"Rotors":"Wirniki","Input tape":"Wejście","Output tape":"Wyjście","Step back":"Cofnij krok","Next letter":"Następna litera","Next mission":"Następna misja","Try again":"Powtórz","Finish visit":"Zakończ wizytę",
+"Poznań · Before the war":"Poznań · Przed wojną","Pyry · July 1939":"Pyry · Lipiec 1939","Bletchley Park · Wartime":"Bletchley Park · W czasie wojny",
+"One key, three lamps":"Jeden klawisz, trzy lampki",
+"Marian Rejewski, Jerzy Różycki and Henryk Zygalski began their work in Poznań. They brought mathematics to the study of Enigma.":"Marian Rejewski, Jerzy Różycki i Henryk Zygalski rozpoczęli pracę w Poznaniu. Wykorzystali matematykę do badania Enigmy.",
+"Press A three times. Watch the right window and compare the lamps.":"Naciśnij A trzy razy. Obserwuj prawe okienko i porównaj lampki.",
+"Each press moved the rotor before the signal passed through. Three identical letters produced three different outputs.":"Przed przejściem sygnału wirnik za każdym razem się obracał. Trzy takie same litery dały trzy różne wyniki.",
+"A shared starting point":"Wspólny punkt startowy",
+"In Pyry near Warsaw, Polish specialists shared their discoveries about Enigma with French and British representatives.":"W Pyrach pod Warszawą polscy specjaliści przekazali przedstawicielom Francji i Wielkiej Brytanii swoje odkrycia dotyczące Enigmy.",
+"Use the arrows to set the three windows to P Y R, then send PYRY one letter at a time.":"Strzałkami ustaw w okienkach P Y R. Następnie nadaj PYRY, litera po literze.",
+"The windows now show the end of the message. The recipient needs the original P Y R setting.":"Okienka pokazują teraz stan końcowy. Odbiorca potrzebuje początkowego ustawienia P Y R.",
+"Receive a message":"Odbierz wiadomość",
+"At Bletchley Park, British teams built on pre-war Polish work. Here you can try the job of a recipient who already has the settings.":"W Bletchley Park brytyjskie zespoły kontynuowały przedwojenne prace Polaków. Wciel się w rolę odbiorcy, który zna ustawienia maszyny.",
+"The sender used B L E. The machine is ready. Press the highlighted keys to read the message.":"Nadawca użył ustawienia B L E. Maszyna jest gotowa. Naciskaj podświetlone klawisze, aby odczytać wiadomość.",
+"RADIO! With identical starting settings, the same machine reverses the transformation.":"RADIO! Przy identycznych ustawieniach początkowych ta sama maszyna odwraca przekształcenie.",
+"Set the windows to P Y R.":"Ustaw okienka na P Y R.","Press":"Naciśnij","All three missions complete":"Wszystkie trzy misje ukończone",
+"Continue to the lab":"Przejdź do laboratorium","Previous":"Wstecz","Next":"Dalej","Historical sources":"Źródła historyczne",
+"Rings AAA · No cables":"Pierścienie AAA · Bez kabli","Current lamp":"Zapalona lampka"
+};
+Object.assign(locales.pl,exhibitCopy);
