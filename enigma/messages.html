@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="./enigma.css?v=7">
 
 
-<link rel="stylesheet" href="messages.css?v=6"></head>
+<link rel="stylesheet" href="messages.css?v=8"></head>
 
 <body>
 <main>
@@ -29,7 +29,7 @@
 <button id="inspect" hidden></button>
 <label id="editor"><span id="paper"></span><textarea id="body" autocomplete="off" spellcheck="false"></textarea></label>
 <div id="simple">
-<label><span data-i18n="Shared passphrase"></span><input id="phrase" type="password" autocomplete="off" maxlength="128" spellcheck="false" autocapitalize="off"></label>
+<label><span data-i18n="Shared passphrase"></span><input id="phrase" type="text" data-masked="true" autocorrect="off" data-1p-ignore data-lpignore="true" autocomplete="off" maxlength="128" spellcheck="false" autocapitalize="off"></label>
 <label class="check"><input type="checkbox" id="show"><span data-i18n="Show passphrase"></span></label>
 <p id="hint"></p></div>
 <div id="archive" hidden>
@@ -81,5 +81,5 @@
 <small>ENIGMA M3 · Karol Podgorski · www.k-podgorski.com</small>
 </section></main>
 <script src="./i18n.js?v=7"></script><script src="./core.js?v=5.0.0"></script>
-<script src="./qr.js?v=5"></script><script src="./radio.js?v=6"></script><script src="./messages.js?v=6"></script>
+<script src="./qr.js?v=5"></script><script src="./radio.js?v=6"></script><script src="./messages.js?v=8"></script>
 </body></html>

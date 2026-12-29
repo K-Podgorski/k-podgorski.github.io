@@ -1,8 +1,8 @@
 const test=require("node:test"),assert=require("node:assert/strict"),vm=require("node:vm"),fs=require("node:fs");
 const read=f=>fs.readFileSync(__dirname+"/../"+f,"utf8");
-function desk(hash=""){
+function desk(hash="",mask="disc"){
  const nodes={},html=read("messages.html");
- function element(){return {children:[],dataset:{},append(n){this.children.push(n)},replaceChildren(){this.children=[]},setAttribute(){},removeAttribute(){},focus(){},scrollIntoView(){},selectedOptions:[{}],value:""}}
+ function element(){return {addEventListener(k,fn){this["on"+k]=fn},children:[],dataset:{},append(n){this.children.push(n)},replaceChildren(){this.children=[]},setAttribute(){},removeAttribute(){},focus(){},scrollIntoView(){},selectedOptions:[{}],value:""}}
  for(const [,id] of html.matchAll(/ id="([^"]+)"/g))nodes[id]=element();
  let pixels;
  nodes.qr.getContext=()=>({fillRect(x,y,w,h){
@@ -12,7 +12,7 @@ function desk(hash=""){
  nodes.qr.toDataURL=()=>pixels;
  const document={createElement:element,documentElement:{},querySelectorAll:()=>[],getElementById:k=>nodes[k]};
  const c=vm.createContext({crypto:require("node:crypto").webcrypto,TextEncoder,TextDecoder,document,window:null,matchMedia:()=>({matches:true}),clearInterval,setInterval,addEventListener(){},location:{origin:"https://k-podgorski.com",pathname:"/enigma/messages.html",hash},history:{replaceState(){}},navigator:{clipboard:{writeText:v=>nodes.copied=v}}});
- c.window=c;
+ c.window=c; c.getComputedStyle=()=>({getPropertyValue:()=>mask});
  for(const f of ["i18n.js","core.js","qr.js","radio.js","messages.js"])vm.runInContext(read(f),c);
  for(const [,k] of html.matchAll(/data-i18n="([^"]+)"/g)){c.k=k;assert(vm.runInContext("Object.hasOwn(locales.pl,k)",c),k)}
  return nodes;
@@ -74,5 +74,27 @@ test("Easy telegram preserves multilingual text across interface languages",asyn
  for(const code of ["de","es","fr"]) {
   choose(b,code);assert.equal(b.letters.textContent,a.body.value);
   assert.notEqual(b.run.textContent,"Decrypt message");
+ }
+});
+test("game phrase stays a masked text field on supported browsers",()=>{
+ const html=read("messages.html");
+ assert.match(html,/id="phrase" type="text" data-masked="true"[^>]*autocomplete="off"/);
+ assert.match(read("messages.css"),/#phrase\[data-masked="true"\].*-webkit-text-security:disc/);
+ for(const mask of ["disc",""]){
+  const a=desk("",mask), hiddenType=mask?"text":"password";
+  a.phrase.value="Übung 例";
+  assert.equal(a.phrase.type,hiddenType);
+  let blocked=0;
+  const event={preventDefault(){blocked++}};
+  a.phrase.oncopy(event);a.phrase.oncut(event);a.phrase.ondragstart(event);
+  assert.equal(blocked,3);
+  a.show.checked=true;a.show.onchange();
+  assert.equal(a.phrase.type,"text");assert.equal(a.phrase.dataset.masked,"false");
+  a.phrase.oncopy(event);assert.equal(blocked,3);
+  a.reply.onclick();assert.equal(a.phrase.value,"Übung 例");
+  assert.equal(a.phrase.type,hiddenType);assert.equal(a.phrase.dataset.masked,"true");
+  a.show.checked=true;a.show.onchange();a.clear.onclick();
+  assert.equal(a.phrase.value,"");assert.equal(a.show.checked,false);
+  assert.equal(a.phrase.type,hiddenType);assert.equal(a.phrase.dataset.masked,"true");
  }
 });

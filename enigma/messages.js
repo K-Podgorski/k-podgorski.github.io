@@ -5,6 +5,18 @@ const $=id=>document.getElementById(id), alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 const fields=["rotors","start","ring","pairs"],modes=["easy","history","expert"];
 let incoming=false,mode="easy",link="",notice="",error="",decoded="",loaded=false,reply=false;
 let revision=0,bookRevision=0,timer,context;
+// This is a game phrase, not a login. Keep native masking if CSS is unavailable.
+const phrase=$("phrase");
+const visualMask=window.getComputedStyle?.(phrase).getPropertyValue("-webkit-text-security")==="disc";
+function showPhrase(visible){
+ $("show").checked=visible;
+ phrase.dataset.masked=String(!visible);
+ phrase.type=visualMask||visible?"text":"password";
+}
+for(const event of ["copy","cut","dragstart"]){
+ phrase.addEventListener(event,e=>{if(phrase.dataset.masked==="true")e.preventDefault()});
+}
+showPhrase(false);
 const format=()=>$("format").value;
 const text=(id,key)=>$(id).textContent=t(key);
 function render(){
@@ -110,7 +122,7 @@ function openDesk(receive,m=mode,body="",kind,date){
  incoming=receive;loaded=!!body;$("editor").hidden=loaded;
  $("body").value=body;
  [...fields,"phrase","seed"].forEach(f=>$(f).value="");
- $("show").checked=false;$("phrase").type="password";
+ showPhrase(false);
  $("day").value=date||new Date().toISOString().slice(0,10);
  choose(m,kind);
  if(location.hash)window.history.replaceState(null,"",location.pathname);
@@ -211,7 +223,7 @@ $("receive").onclick=()=>{if(!incoming)openDesk(true)};
 $("clear").onclick=()=>openDesk(incoming);
 $("random").onclick=generate;$("run").onclick=process;
 $("inspect").onclick=()=>{$("editor").hidden=!$("editor").hidden;render()};
-$("show").onchange=()=>$("phrase").type=$("show").checked?"text":"password";
+$("show").onchange=()=>showPhrase($("show").checked);
 $("animate").checked=!window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 $("skip").onclick=()=>{stop();$("letters").textContent=decoded};
 $("animate").onchange=()=>{if(decoded)$("skip").onclick()};
@@ -219,7 +231,7 @@ $("sound").onchange=sound;
 $("plain").onclick=()=>copy(decoded);
 $("reply").onclick=()=>{
  incoming=loaded=false;reply=true;
- $("editor").hidden=false;$("body").value="";$("phrase").type="password";$("show").checked=false;
+ $("editor").hidden=false;$("body").value="";showPhrase(false);
  closeBook();resetOutput();$("body").focus();
 };
 $("book").onclick=book;$("newbook").onclick=newBook;

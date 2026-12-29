@@ -33,6 +33,7 @@ a{color:#efcf92}footer{margin-top:24px}
 #modes button{padding:10px 4px}
 #modes [aria-pressed=true]{background:#93d4c6;color:#102128}
 #phrase{text-transform:none}
+#phrase[data-masked="true"]{-webkit-text-security:disc}
 .check,.options{display:flex;align-items:center;gap:9px}
 .options{flex-wrap:wrap;gap:8px 24px;margin-top:14px}
 .check input{margin:0;width:18px;height:18px;accent-color:#93d4c6}
